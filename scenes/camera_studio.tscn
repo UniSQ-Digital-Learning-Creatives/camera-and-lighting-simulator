@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://xlvcb647y6ov" path="res://scripts/main.gd" id="1_uwu47"]
 [ext_resource type="Resource" uid="uid://crt5srncsfphy" path="res://data/default_settings.tres" id="2_gbrcl"]
 [ext_resource type="Script" uid="uid://drpeuixfdousm" path="res://scenes/camera_controller.gd" id="3_pw41u"]
-[ext_resource type="PackedScene" path="res://prefabs/studio_setup.scn" id="4_jbx1w"]
+[ext_resource type="PackedScene" uid="uid://dwmyie3aifvh7" path="res://assets/studioEnvironment_AKnie.glb" id="4_oysvr"]
+[ext_resource type="PackedScene" uid="uid://blq4e3qk1176p" path="res://assets/Hollywood_vol3_assets_FromFab_LEDPanel_edit.glb" id="5_oysvr"]
 [ext_resource type="Script" uid="uid://oi0gx752llfs" path="res://scripts/exposure_controller.gd" id="5_qxd8w"]
 [ext_resource type="Theme" uid="uid://niv0t0jdbdv1" path="res://UI/cinematography_theme.tres" id="6_wdn4e"]
 [ext_resource type="StyleBox" uid="uid://cpqa2ktkadepb" path="res://UI/panel_style.tres" id="7_p1eom"]
 [ext_resource type="FontFile" uid="uid://blvu1f1ph87o" path="res://UI/fonts/OpenSans-Bold.ttf" id="8_ii1va"]
 [ext_resource type="Script" uid="uid://douyrjghtbk24" path="res://scripts/sensor_diagram.gd" id="9_r42o2"]
-[ext_resource type="LabelSettings" uid="uid://bg7ohljhxi6ag" path="res://UI/heading_text.tres" id="10_4x11s"]
 [ext_resource type="Script" uid="uid://wgvsgeww2r03" path="res://scripts/aperture_indicator.gd" id="11_g5f7e"]
 [ext_resource type="Script" uid="uid://dtu81ma3so76n" path="res://scenes/texture_rect.gd" id="13_vnwbm"]
 [ext_resource type="Script" uid="uid://dut5pe02bgx3a" path="res://scenes/overlays.gd" id="14_wb43u"]
@@ -21,22 +21,10 @@
 [ext_resource type="PackedScene" uid="uid://b5nb83n4nkijp" path="res://prefabs/ava.tscn" id="20_d88y4"]
 
 [sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_povcam"]
-white_balance_temperature = 5600.0
-grain_enabled = true
-grain_type = 2
-grain_intensity = 4.0
-chromatic_aberration_strength = 10.0
-starburst_strength = 100.0
-longitudinal_chromatic_aberration_strength = 0.0
-panini_enabled = true
-sensor_format = 6
-sensor_size = Vector2(36, 20.25)
 frustum_focus_distance = 5.0
 frustum_focal_length = 50.0
 frustum_near = 0.001
 frustum_far = 15.0
-dof_physical_blur_size = true
-dof_legacy_gather = true
 exposure_aperture = 8.0
 
 [sub_resource type="Environment" id="Environment_40dvd"]
@@ -50,11 +38,13 @@ ssao_intensity = 1.5
 ssao_detail = 0.8
 ssao_light_affect = 0.15
 ssil_enabled = true
-grading_enabled = true
-grading_vibrance = 0.39
 
 [sub_resource type="FontVariation" id="FontVariation_e7jo2"]
 base_font = ExtResource("8_ii1va")
+
+[sub_resource type="DPITexture" id="DPITexture_pruai"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"16\"><rect width=\"30\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".75\" rx=\"7\"/><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#1a1a1a\"/></svg>
+"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_controls"]
 content_margin_left = 10.0
@@ -72,6 +62,9 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="Theme" id="Theme_g8dpu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oysvr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_0thei"]
 lightmap_size_hint = Vector2i(6, 6)
@@ -108,15 +101,10 @@ cull_mask = 1
 attributes = SubResource("CameraAttributesPhysical_povcam")
 current = true
 fov = 22.895191
-monitoring_visible_in_output = true
-autofocus_mode = 2
-autofocus_target = NodePath("../../Subject/Marker3D")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=625592752]
 unique_name_in_owner = true
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-light_temperature_enabled = true
-light_temperature = 5600.0
 light_energy = 0.15
 shadow_enabled = true
 shadow_reverse_cull_face = true
@@ -125,7 +113,15 @@ shadow_reverse_cull_face = true
 unique_name_in_owner = true
 environment = SubResource("Environment_40dvd")
 
-[node name="Sketchfab_Scene" parent="SubViewport" unique_id=486905448 instance=ExtResource("4_jbx1w")]
+[node name="Background_null" type="Node3D" parent="SubViewport" unique_id=298356970]
+unique_name_in_owner = true
+
+[node name="studioEnvironment_AKnie" parent="SubViewport/Background_null" unique_id=264085629 instance=ExtResource("4_oysvr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 3.5)
+visible = false
+
+[node name="ContainerBox" parent="SubViewport/Background_null/studioEnvironment_AKnie" index="1" unique_id=1379790172]
+visible = false
 
 [node name="ExposureController" type="Node" parent="." unique_id=63031158]
 unique_name_in_owner = true
@@ -231,7 +227,7 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("6_wdn4e")
 button_pressed = true
-text = "Camera"
+text = "Lens and Sensor"
 flat = true
 
 [node name="CameraContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Camera Section/MarginContainer_Camera/CameraVBox" unique_id=394608617]
@@ -339,11 +335,6 @@ mouse_default_cursor_shape = 2
 text = "200mm
 Telephoto"
 
-[node name="LensLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Camera Section/MarginContainer_Camera/CameraVBox/CameraContent/LensContainer" unique_id=1042424294]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Camera Section/MarginContainer_Camera/CameraVBox/CameraContent" unique_id=1685254453]
 layout_mode = 2
 size_flags_vertical = 3
@@ -367,6 +358,65 @@ text = "Num"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Camera Section/MarginContainer_Camera/CameraVBox/CameraContent" unique_id=33299774]
 layout_mode = 2
+
+[node name="lensLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Camera Section/MarginContainer_Camera/CameraVBox/CameraContent" unique_id=395617993]
+unique_name_in_owner = true
+layout_mode = 2
+text = "lensLabel"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox" unique_id=1879275685]
+layout_mode = 2
+theme = ExtResource("6_wdn4e")
+theme_override_styles/panel = ExtResource("7_p1eom")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer" unique_id=1095727107]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer" unique_id=205017412]
+layout_mode = 2
+
+[node name="WhiteBalanceHeader" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer/VBoxContainer" unique_id=242453317]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("6_wdn4e")
+button_pressed = true
+text = "White Balance"
+flat = true
+
+[node name="WhiteBalanceContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer/VBoxContainer" unique_id=1671424364]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WHITE BALANCE" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer/VBoxContainer/WhiteBalanceContent" unique_id=389556510]
+layout_mode = 2
+text = "White Balance"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer/VBoxContainer/WhiteBalanceContent" unique_id=132196236]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CameraWBSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer/VBoxContainer/WhiteBalanceContent/HBoxContainer4" unique_id=2014688945]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+min_value = 2000.0
+max_value = 10000.0
+step = 100.0
+value = 2000.0
+
+[node name="Camera_WBNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer/VBoxContainer/WhiteBalanceContent/HBoxContainer4" unique_id=812310183]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
+propagate_maximum_size = true
+layout_mode = 2
+text = "Num"
 
 [node name="Exposure Section" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox" unique_id=159726247]
 layout_mode = 2
@@ -395,18 +445,6 @@ flat = true
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="EXPOSURE" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=2067564252]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8666667, 0.93333334, 1, 1)
-theme_override_font_sizes/font_size = 22
-text = "EXPOSURE"
-label_settings = ExtResource("10_4x11s")
-
-[node name="HSeparator3" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=2069602970]
-visible = false
-layout_mode = 2
 
 [node name="APERTURE" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=1206957715]
 unique_name_in_owner = true
@@ -479,22 +517,51 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 10
 text = "Exaggerate noise (8x)"
 
-[node name="Shutter Speed Settings" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=1185902804]
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=253377373]
+layout_mode = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=1234355401]
+layout_mode = 2
+
+[node name="Shutter Angle Label" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer5" unique_id=270500637]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shutter Angle"
+
+[node name="ShutterAngleSpeedToggle" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer5" unique_id=1632782543]
+layout_mode = 2
+theme_override_icons/unchecked_disabled = SubResource("DPITexture_pruai")
+
+[node name="Shutter Speed Label" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer5" unique_id=336278949]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Shutter Speed"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=1447243785]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=1611217093]
+layout_mode = 2
+
+[node name="ShutterSpeedGroup" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer" unique_id=1452519327]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Shutter Speed Settings" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterSpeedGroup" unique_id=1185902804]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shutter Speed"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterSpeedGroup" unique_id=1447243785]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ShutterSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer3" unique_id=94337700]
+[node name="ShutterSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterSpeedGroup/HBoxContainer3" unique_id=94337700]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 max_value = 12.0
 
-[node name="ShutterNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer3" unique_id=1612340614]
+[node name="ShutterNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterSpeedGroup/HBoxContainer3" unique_id=1612340614]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -502,41 +569,36 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="WHITE BALANCE" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=389556510]
-layout_mode = 2
-text = "White Balance"
-
-[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent" unique_id=132196236]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="CameraWBSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer4" unique_id=2014688945]
+[node name="ShutterAngle Group" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer" unique_id=1547480041]
 unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Shutter Angle" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group" unique_id=490083595]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shutter Angle"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group" unique_id=856055828]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 17
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group/HBoxContainer4" unique_id=623069737]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_default_cursor_shape = 2
-min_value = 2000.0
-max_value = 10000.0
-step = 100.0
-value = 2000.0
 
-[node name="Camera_WBNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer4" unique_id=812310183]
-unique_name_in_owner = true
+[node name="Label" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group/HBoxContainer4" unique_id=1971703222]
 custom_minimum_size = Vector2(30, 0)
-custom_maximum_size = Vector2(30, -1)
-propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
 [node name="Focus Section" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox" unique_id=339357323]
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("7_p1eom")
 
 [node name="MarginContainer_Focus" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section" unique_id=514564074]
 layout_mode = 2
 size_flags_horizontal = 17
-size_flags_vertical = 17
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
@@ -544,6 +606,7 @@ theme_override_constants/margin_bottom = 12
 
 [node name="FocusVBox" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus" unique_id=2015254513]
 layout_mode = 2
+size_flags_horizontal = 17
 
 [node name="FocusHeader" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox" unique_id=785195988]
 unique_name_in_owner = true
@@ -596,47 +659,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 autowrap_mode = 3
-
-[node name="FocusDistLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent" unique_id=223504545]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-
-[node name="Focus Status" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent" unique_id=343047961]
-visible = false
-layout_mode = 2
-
-[node name="Status" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent" unique_id=1636821240]
-visible = false
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Focus_" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/Status" unique_id=1329906638]
-layout_mode = 2
-text = "Focus:"
-
-[node name="Label2" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/Status" unique_id=715130030]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Num"
-
-[node name="Subject_" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/Status" unique_id=664895615]
-layout_mode = 2
-text = "Subject:"
-
-[node name="Label4" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/Status" unique_id=1343479847]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Num"
-
-[node name="Status_" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/Status" unique_id=1263284473]
-layout_mode = 2
-text = "Status:"
-
-[node name="Label6" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/Status" unique_id=1138798600]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Num"
 
 [node name="CenterPanel" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout" unique_id=785337053]
 custom_minimum_size = Vector2(1246, 894)
@@ -933,92 +955,144 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer" unique_id=1538057823]
+[node name="Diagram" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer" unique_id=1538057823]
 custom_minimum_size = Vector2(0, 200)
 custom_maximum_size = Vector2(-1, 200)
 clip_contents = true
 layout_mode = 2
 theme_override_styles/panel = ExtResource("7_p1eom")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer3" unique_id=1387965059]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Diagram" unique_id=1387965059]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 170
 
-[node name="SceneMapLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer3/MarginContainer" unique_id=1385478390]
+[node name="SceneMapLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Diagram/MarginContainer" unique_id=1385478390]
 unique_name_in_owner = true
 layout_mode = 2
 text = "stuff and things"
 
-[node name="CameraMargin" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer3" unique_id=228590543]
+[node name="CameraMargin" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Diagram" unique_id=228590543]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="CameraDiagram" type="Control" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer3/CameraMargin" unique_id=1292417033]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Diagram/CameraMargin" unique_id=964346059]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Diagram/CameraMargin/VBoxContainer" unique_id=1185918425]
+layout_mode = 2
+text = "Top-down View"
+
+[node name="CameraDiagram" type="Control" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Diagram/CameraMargin/VBoxContainer" unique_id=1292417033]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("17_d2jds")
 
-[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer" unique_id=965379969]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer" unique_id=1372201920]
+layout_mode = 2
+size_flags_horizontal = 17
+theme = ExtResource("6_wdn4e")
+theme_override_styles/panel = ExtResource("7_p1eom")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer" unique_id=82863273]
+layout_mode = 2
+size_flags_horizontal = 17
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1788511785]
+layout_mode = 2
+size_flags_horizontal = 17
+
+[node name="SubjectControls" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=338682078]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Subject"
+
+[node name="SubjectContents" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=158907857]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 17
+
+[node name="SubjectDistanceGroup" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/SubjectContents" unique_id=59298345]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 17
+
+[node name="SubDistLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/SubjectContents/SubjectDistanceGroup" unique_id=204868147]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "Distance"
+
+[node name="SubDistSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/SubjectContents/SubjectDistanceGroup" unique_id=1309789735]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 5.0
+step = 0.1
+
+[node name="SubDistNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/SubjectContents/SubjectDistanceGroup" unique_id=1385118806]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "Num"
+
+[node name="Description" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/SubjectContents" unique_id=2006955027]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6156863, 0.65882355, 1)
+theme_override_font_sizes/font_size = 8
+text = "Adjust the distance of the subject from
+the background."
+
+[node name="Camera" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer" unique_id=965379969]
 layout_mode = 2
 theme = ExtResource("6_wdn4e")
 theme_override_styles/panel = ExtResource("7_p1eom")
 
-[node name="MarginContainer_Position" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2" unique_id=933176045]
+[node name="MarginContainer_Position" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera" unique_id=933176045]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="PositionVBox" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position" unique_id=765023714]
+[node name="PositionVBox" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position" unique_id=765023714]
 layout_mode = 2
 
-[node name="PositionHeader" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox" unique_id=111927189]
+[node name="CamPosHeader" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox" unique_id=111927189]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
 button_pressed = true
-text = "Camera Position"
+text = "Camera Controls"
 flat = true
 
-[node name="Position Content" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox" unique_id=540984983]
+[node name="CamPos Content" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox" unique_id=540984983]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=2022814386]
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content" unique_id=2022814386]
 layout_mode = 2
 
-[node name="LookAtToggle" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=298121165]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_default_cursor_shape = 2
-button_pressed = true
-text = "Look at Subject"
-
-[node name="Label" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=101625412]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.57420003, 0.6171, 0.66, 1)
-theme_override_font_sizes/font_size = 8
-text = "'Look at' automatically calculates the camera
-yaw and ptich rotation."
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=761912281]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content" unique_id=761912281]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="DISTANCE" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer" unique_id=713554490]
+[node name="DISTANCE" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer" unique_id=713554490]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Distance"
 
-[node name="DistanceSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer" unique_id=2100955375]
+[node name="DistanceSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer" unique_id=2100955375]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1028,7 +1102,7 @@ max_value = 7.0
 step = 0.1
 value = 2.0
 
-[node name="DistanceNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer" unique_id=522016854]
+[node name="DistanceNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer" unique_id=522016854]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1036,17 +1110,17 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=2021164932]
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content" unique_id=2021164932]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HEIGHT" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer2" unique_id=284867459]
+[node name="HEIGHT" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer2" unique_id=284867459]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Height"
 
-[node name="HeightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer2" unique_id=680579700]
+[node name="HeightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer2" unique_id=680579700]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1054,7 +1128,7 @@ mouse_default_cursor_shape = 2
 max_value = 2.5
 step = 0.05
 
-[node name="HeightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer2" unique_id=1546360130]
+[node name="HeightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer2" unique_id=1546360130]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1062,18 +1136,18 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=1442587060]
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content" unique_id=1442587060]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LEFT-RIGHT" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer3" unique_id=434745321]
+[node name="LEFT-RIGHT" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer3" unique_id=434745321]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 size_flags_vertical = 6
-text = "X Pos"
+text = "Left/Right"
 
-[node name="LeftRightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer3" unique_id=903709554]
+[node name="LeftRightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer3" unique_id=903709554]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1082,7 +1156,7 @@ min_value = -2.0
 max_value = 2.0
 step = 0.05
 
-[node name="LeftRightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer3" unique_id=643908196]
+[node name="LeftRightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer3" unique_id=643908196]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1090,52 +1164,84 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=1356711505]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content" unique_id=204666812]
+layout_mode = 2
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="ResetCamPos" type="Button" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/MarginContainer" unique_id=2143404202]
+layout_mode = 2
+text = "Reset Position"
+
+[node name="Tripod" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer" unique_id=646230993]
+layout_mode = 2
+theme = ExtResource("6_wdn4e")
+theme_override_styles/panel = ExtResource("7_p1eom")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod" unique_id=536257843]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer" unique_id=58780271]
 layout_mode = 2
 
-[node name="YAW" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer4" unique_id=1797352727]
-custom_minimum_size = Vector2(40, 0)
-custom_maximum_size = Vector2(40, -1)
-layout_mode = 2
-text = "Yaw"
-
-[node name="YawSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer4" unique_id=2086124904]
+[node name="TripodHeader" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer" unique_id=432592164]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 2
 mouse_default_cursor_shape = 2
-min_value = -45.0
-max_value = 45.0
+button_pressed = true
+text = "Tripod Controls"
+flat = true
 
-[node name="YawNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer4" unique_id=869439838]
+[node name="TripodContents" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer" unique_id=659559866]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(30, 0)
-custom_maximum_size = Vector2(30, -1)
-propagate_maximum_size = true
 layout_mode = 2
-text = "Num"
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=773299518]
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents" unique_id=489162174]
+layout_mode = 2
+
+[node name="LookAtToggle" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents" unique_id=298121165]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+button_pressed = true
+text = "Look at Subject"
+
+[node name="Descriptor" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents" unique_id=101625412]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57420003, 0.6171, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+text = "'Look at Subject' automatically calculates
+the camera rotation. Turn off for advanced
+controls and the Spirit Level toggle."
+
+[node name="TripodGroup" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents" unique_id=1287107458]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PitchTiltGroup" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup" unique_id=773299518]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="CameraPitchLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer5" unique_id=1088238204]
+[node name="CameraPitchLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/PitchTiltGroup" unique_id=1088238204]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
-text = "Pitch"
+text = "Tilt"
 
-[node name="PitchSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer5" unique_id=482342103]
+[node name="PitchSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/PitchTiltGroup" unique_id=482342103]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 2
 mouse_default_cursor_shape = 2
-min_value = -45.0
-max_value = 45.0
+min_value = -90.0
+max_value = 90.0
 
-[node name="PitchNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer5" unique_id=1907260717]
+[node name="PitchNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/PitchTiltGroup" unique_id=1907260717]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1143,27 +1249,92 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="ResetButton" type="Button" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content" unique_id=594180662]
+[node name="YawPanGroup" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup" unique_id=1356711505]
+layout_mode = 2
+
+[node name="YAW" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/YawPanGroup" unique_id=1797352727]
+custom_minimum_size = Vector2(40, 0)
+custom_maximum_size = Vector2(40, -1)
+layout_mode = 2
+text = "Pan"
+
+[node name="YawSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/YawPanGroup" unique_id=2086124904]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+mouse_default_cursor_shape = 2
+min_value = -90.0
+max_value = 90.0
+
+[node name="YawNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/YawPanGroup" unique_id=869439838]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
+propagate_maximum_size = true
+layout_mode = 2
+text = "Num"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup" unique_id=1387368876]
+layout_mode = 2
+
+[node name="RollLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/HBoxContainer" unique_id=1175983946]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "Dutch tilt"
+
+[node name="RollSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/HBoxContainer" unique_id=984772994]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -90.0
+max_value = 90.0
+
+[node name="RollNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/HBoxContainer" unique_id=1134229925]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "Num"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup" unique_id=252996058]
+layout_mode = 2
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="ResetRotButton" type="Button" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/MarginContainer" unique_id=594180662]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "Reset Camera"
+text = "Reset Rotation"
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer" unique_id=93095452]
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup" unique_id=761158011]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup" unique_id=947668172]
+layout_mode = 2
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="ShowSpiritLevel" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/MarginContainer2" unique_id=1605053363]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Spirit Level"
+
+[node name="Lights" type="PanelContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer" unique_id=93095452]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("7_p1eom")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer" unique_id=1026364363]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights" unique_id=1026364363]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1168423044]
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer" unique_id=1168423044]
 layout_mode = 2
 
-[node name="LightsHeader" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2" unique_id=1149277451]
+[node name="LightsHeader" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2" unique_id=1149277451]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -1172,11 +1343,35 @@ button_pressed = true
 text = "Lights"
 flat = true
 
-[node name="LightsContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2" unique_id=268561011]
+[node name="LightsContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2" unique_id=268561011]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="KeyLightHeader" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent" unique_id=1672538496]
+[node name="AutoOrient" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=550609632]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("6_wdn4e")
+theme_override_colors/font_color = Color(0.8666667, 0.93333334, 1, 1)
+theme_override_colors/font_focus_color = Color(0.8666667, 0.93333334, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.8666667, 0.93333334, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8666667, 0.93333334, 1, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oysvr")
+button_pressed = true
+text = "Auto-orient lights to subject"
+
+[node name="AutoOrientDescriptor" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=1831563553]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57420003, 0.6171, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+text = "'Auto-orient' automatically angles the lights
+to point towards the subject. Turn off for
+advanced controls."
+
+[node name="HSeparator3" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=797170913]
+layout_mode = 2
+
+[node name="KeyLightHeader" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=1672538496]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 6
@@ -1185,21 +1380,22 @@ theme_override_font_sizes/font_size = 11
 button_pressed = true
 text = "Key Light"
 
-[node name="KeylightContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent" unique_id=1885982076]
+[node name="KeylightContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=1885982076]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Key Angle Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=302540183]
+[node name="Key Angle Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=302540183]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="KeyAngleLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Angle Group" unique_id=1466749533]
+[node name="KeyAngleLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Angle Group" unique_id=1466749533]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
-text = "Angle"
+text = "Position"
 
-[node name="KeyAngleSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Angle Group" unique_id=1615041954]
+[node name="KeyAngleSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Angle Group" unique_id=1615041954]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1208,7 +1404,7 @@ mouse_default_cursor_shape = 2
 max_value = 360.0
 value = 45.0
 
-[node name="KeyAngleNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Angle Group" unique_id=1399013810]
+[node name="KeyAngleNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Angle Group" unique_id=1399013810]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1216,17 +1412,17 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="Key Dist Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=399027468]
+[node name="Key Dist Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=399027468]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="KeyDistLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Dist Group" unique_id=373111333]
+[node name="KeyDistLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Dist Group" unique_id=373111333]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Distance"
 
-[node name="KeyDistSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Dist Group" unique_id=1458995321]
+[node name="KeyDistSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Dist Group" unique_id=1458995321]
 unique_name_in_owner = true
 custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
@@ -1238,7 +1434,7 @@ max_value = 5.0
 step = 0.1
 value = 1.0
 
-[node name="KeyDistNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Dist Group" unique_id=2077626575]
+[node name="KeyDistNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Dist Group" unique_id=2077626575]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1246,17 +1442,17 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="Key Height Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=1770847508]
+[node name="Key Height Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=1770847508]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="KeyHeightLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Height Group" unique_id=609323898]
+[node name="KeyHeightLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Height Group" unique_id=609323898]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Height"
 
-[node name="KeyHeightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Height Group" unique_id=607916845]
+[node name="KeyHeightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Height Group" unique_id=607916845]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1266,7 +1462,7 @@ max_value = 2.5
 step = 0.1
 value = 0.6
 
-[node name="KeyHeightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Height Group" unique_id=1248344553]
+[node name="KeyHeightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Height Group" unique_id=1248344553]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1274,17 +1470,17 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="Key Temp Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=1658345405]
+[node name="Key Temp Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=1658345405]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="KeyTempLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Temp Group" unique_id=48045600]
+[node name="KeyTempLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Temp Group" unique_id=48045600]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Temp"
 
-[node name="KeyTempSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Temp Group" unique_id=760978581]
+[node name="KeyTempSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Temp Group" unique_id=760978581]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1295,24 +1491,24 @@ max_value = 10000.0
 step = 100.0
 value = 5600.0
 
-[node name="KeyTempNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Temp Group" unique_id=2091515130]
+[node name="KeyTempNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Temp Group" unique_id=2091515130]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
 text = "Num"
 
-[node name="Key Int Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=342854072]
+[node name="Key Int Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=342854072]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="KeyIntLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group" unique_id=338994408]
+[node name="KeyIntLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group" unique_id=338994408]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Intensity"
 
-[node name="KeyIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group" unique_id=1705383947]
+[node name="KeyIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group" unique_id=1705383947]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1322,37 +1518,84 @@ max_value = 10.0
 step = 0.1
 value = 1.0
 
-[node name="KeyIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group" unique_id=1778699138]
+[node name="KeyIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group" unique_id=1778699138]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
 text = "Num"
 
-[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent" unique_id=253380091]
+[node name="Key Tilt Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=1482931767]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="KeyTiltLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Tilt Group" unique_id=1729714825]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "Tilt"
+
+[node name="KeyTiltSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Tilt Group" unique_id=993468484]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -90.0
+max_value = 90.0
+
+[node name="KeyTiltNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Tilt Group" unique_id=1495536431]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "Num"
+
+[node name="Key Pan Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=460942187]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="KeyPanLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Pan Group" unique_id=2055804297]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "Pan"
+
+[node name="KeyPanSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Pan Group" unique_id=186541587]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -180.0
+max_value = 180.0
+
+[node name="KeyPanNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Pan Group" unique_id=1099938992]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "Num"
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=253380091]
 layout_mode = 2
 
-[node name="FillLightHeader" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent" unique_id=574462056]
+[node name="FillLightHeader" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=574462056]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 11
 text = "Fill Light"
 
-[node name="FilllightContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent" unique_id=2137547403]
+[node name="FilllightContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=2137547403]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Fill Angle Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1095657739]
+[node name="Fill Angle Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1095657739]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="FillAngleLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Angle Group" unique_id=1797958809]
+[node name="FillAngleLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Angle Group" unique_id=1797958809]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
-text = "Angle"
+text = "Position"
 
-[node name="FillAngleSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Angle Group" unique_id=114871884]
+[node name="FillAngleSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Angle Group" unique_id=114871884]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1360,24 +1603,24 @@ mouse_default_cursor_shape = 2
 max_value = 360.0
 value = 45.0
 
-[node name="FillAngleNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Angle Group" unique_id=1909258416]
+[node name="FillAngleNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Angle Group" unique_id=1909258416]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 propagate_maximum_size = true
 layout_mode = 2
-text = "Angle"
+text = "Num"
 
-[node name="Fill Dist Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=166962843]
+[node name="Fill Dist Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=166962843]
 layout_mode = 2
 
-[node name="FillDistLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Dist Group" unique_id=1957633286]
+[node name="FillDistLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Dist Group" unique_id=1957633286]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Distance"
 
-[node name="FillDistSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Dist Group" unique_id=2103635211]
+[node name="FillDistSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Dist Group" unique_id=2103635211]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1387,24 +1630,24 @@ max_value = 5.0
 step = 0.1
 value = 1.5
 
-[node name="FillDistNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Dist Group" unique_id=2071238120]
+[node name="FillDistNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Dist Group" unique_id=2071238120]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 propagate_maximum_size = true
 layout_mode = 2
-text = "Distance"
+text = "Num"
 
-[node name="Fill Height Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1377222195]
+[node name="Fill Height Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1377222195]
 layout_mode = 2
 
-[node name="FillHeightLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Height Group" unique_id=1519662672]
+[node name="FillHeightLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Height Group" unique_id=1519662672]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Height"
 
-[node name="FillHeightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Height Group" unique_id=1975224881]
+[node name="FillHeightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Height Group" unique_id=1975224881]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1413,24 +1656,24 @@ max_value = 2.5
 step = 0.1
 value = 0.6
 
-[node name="FillHeightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Height Group" unique_id=1053835831]
+[node name="FillHeightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Height Group" unique_id=1053835831]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 propagate_maximum_size = true
 layout_mode = 2
-text = "Height"
+text = "Num"
 
-[node name="Fill Temp Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1298042515]
+[node name="Fill Temp Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1298042515]
 layout_mode = 2
 
-[node name="FillTempLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Temp Group" unique_id=116864293]
+[node name="FillTempLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Temp Group" unique_id=116864293]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Temp"
 
-[node name="FillTempSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Temp Group" unique_id=56663021]
+[node name="FillTempSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Temp Group" unique_id=56663021]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1440,7 +1683,7 @@ max_value = 10000.0
 step = 100.0
 value = 5600.0
 
-[node name="FillTempNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Temp Group" unique_id=1535929970]
+[node name="FillTempNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Temp Group" unique_id=1535929970]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1448,16 +1691,16 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="Fill Int Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=227921744]
+[node name="Fill Int Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=227921744]
 layout_mode = 2
 
-[node name="FillIntLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group" unique_id=190971757]
+[node name="FillIntLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group" unique_id=190971757]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Intensity"
 
-[node name="FillIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group" unique_id=1590545939]
+[node name="FillIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group" unique_id=1590545939]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1466,38 +1709,85 @@ max_value = 10.0
 step = 0.1
 value = 1.0
 
-[node name="FillIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group" unique_id=1050994077]
+[node name="FillIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group" unique_id=1050994077]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 propagate_maximum_size = true
 layout_mode = 2
-text = "Temperature"
+text = "Num"
 
-[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent" unique_id=1906395687]
+[node name="Fill Tilt Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1530987333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FillTiltLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Tilt Group" unique_id=381031393]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "Tilt"
+
+[node name="FillTiltSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Tilt Group" unique_id=144885870]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -90.0
+max_value = 90.0
+
+[node name="FillTiltNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Tilt Group" unique_id=977935295]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "Num"
+
+[node name="Fill Pan Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1621642962]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FillPanLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Pan Group" unique_id=946861094]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "Pan"
+
+[node name="FillPanSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Pan Group" unique_id=758029831]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -180.0
+max_value = 180.0
+
+[node name="FillPanNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Pan Group" unique_id=289958939]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "Num"
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=1906395687]
 layout_mode = 2
 
-[node name="RimLightHeader" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent" unique_id=1178958955]
+[node name="RimLightHeader" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=1178958955]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 11
-text = "Rim Light"
+text = "Back Light / Rim Light"
 
-[node name="RimlightContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent" unique_id=1545438708]
+[node name="RimlightContent" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent" unique_id=1545438708]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Rim Angle Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1952334820]
+[node name="Rim Angle Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1952334820]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="RimAngleLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Angle Group" unique_id=881838337]
+[node name="RimAngleLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Angle Group" unique_id=881838337]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
-text = "Angle"
+text = "Position"
 
-[node name="RimAngleSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Angle Group" unique_id=1607774061]
+[node name="RimAngleSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Angle Group" unique_id=1607774061]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1505,7 +1795,7 @@ mouse_default_cursor_shape = 2
 max_value = 360.0
 value = 45.0
 
-[node name="RimAngleNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Angle Group" unique_id=2126069874]
+[node name="RimAngleNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Angle Group" unique_id=2126069874]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1513,16 +1803,16 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Angle"
 
-[node name="Rim Dist Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1353288496]
+[node name="Rim Dist Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1353288496]
 layout_mode = 2
 
-[node name="RimDistLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Dist Group" unique_id=476697031]
+[node name="RimDistLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Dist Group" unique_id=476697031]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Distance"
 
-[node name="RimDistSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Dist Group" unique_id=451162935]
+[node name="RimDistSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Dist Group" unique_id=451162935]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1532,7 +1822,7 @@ max_value = 5.0
 step = 0.1
 value = 1.5
 
-[node name="RimDistNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Dist Group" unique_id=1373782013]
+[node name="RimDistNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Dist Group" unique_id=1373782013]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1540,16 +1830,16 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Distance"
 
-[node name="Rim Height Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1821133039]
+[node name="Rim Height Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1821133039]
 layout_mode = 2
 
-[node name="RimHeightLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Height Group" unique_id=612399184]
+[node name="RimHeightLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Height Group" unique_id=612399184]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Height"
 
-[node name="RimHeightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Height Group" unique_id=1333538751]
+[node name="RimHeightSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Height Group" unique_id=1333538751]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1558,7 +1848,7 @@ max_value = 2.5
 step = 0.1
 value = 0.6
 
-[node name="RimHeightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Height Group" unique_id=160143612]
+[node name="RimHeightNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Height Group" unique_id=160143612]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1566,16 +1856,16 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Height"
 
-[node name="Rim Temp Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=190302453]
+[node name="Rim Temp Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=190302453]
 layout_mode = 2
 
-[node name="RimTempLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Temp Group" unique_id=1532073645]
+[node name="RimTempLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Temp Group" unique_id=1532073645]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Temp"
 
-[node name="RimTempSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Temp Group" unique_id=1247280274]
+[node name="RimTempSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Temp Group" unique_id=1247280274]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1585,7 +1875,7 @@ max_value = 10000.0
 step = 100.0
 value = 5600.0
 
-[node name="RimTempNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Temp Group" unique_id=1516769338]
+[node name="RimTempNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Temp Group" unique_id=1516769338]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
@@ -1593,16 +1883,16 @@ propagate_maximum_size = true
 layout_mode = 2
 text = "Num"
 
-[node name="Rim Int Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1629114962]
+[node name="Rim Int Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1629114962]
 layout_mode = 2
 
-[node name="RimIntLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group" unique_id=1204915681]
+[node name="RimIntLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group" unique_id=1204915681]
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
 text = "Intensity"
 
-[node name="RimIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group" unique_id=888720717]
+[node name="RimIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group" unique_id=888720717]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1611,13 +1901,59 @@ max_value = 10.0
 step = 0.1
 value = 1.0
 
-[node name="RimIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group" unique_id=865914645]
+[node name="RimIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group" unique_id=865914645]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 custom_maximum_size = Vector2(30, -1)
 propagate_maximum_size = true
 layout_mode = 2
 text = "Temperature"
+
+[node name="Rim Tilt Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=849240956]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RimTiltLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Tilt Group" unique_id=1014938169]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "Tilt"
+
+[node name="RimTiltSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Tilt Group" unique_id=2119439651]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -90.0
+max_value = 90.0
+
+[node name="RimTiltNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Tilt Group" unique_id=1987601092]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "Num"
+
+[node name="Rim Pan Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=1038726784]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RimPanLabel" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Pan Group" unique_id=1366185621]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "Pan"
+
+[node name="RimPanSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Pan Group" unique_id=393496671]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -180.0
+max_value = 180.0
+
+[node name="RimPanNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Pan Group" unique_id=371838717]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "Num"
 
 [node name="BottomPanel" type="Panel" parent="CanvasLayer/Control/OverallUI" unique_id=1126146870]
 custom_minimum_size = Vector2(1656, 25)
@@ -1673,8 +2009,6 @@ text = "  Help  "
 [node name="KeyLight" type="SpotLight3D" parent="." unique_id=115507418]
 unique_name_in_owner = true
 transform = Transform3D(0.7071067, -0.12526612, 0.6959228, 0, 0.9841834, 0.17715304, -0.7071068, -0.1252661, 0.6959227, 1.2103235, 1.9, 1.0606601)
-light_temperature_enabled = true
-light_temperature = 5600.0
 light_energy = 1.5
 shadow_enabled = true
 shadow_bias = 0.01
@@ -1689,12 +2023,13 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_0thei")
 
+[node name="Hollywood_vol3_assets_FromFab_LEDPanel_edit" parent="." unique_id=1106581997 instance=ExtResource("5_oysvr")]
+transform = Transform3D(1, -7.450581e-09, 2.9802322e-08, 7.450581e-09, 0.9999999, 0, 2.9802322e-08, 0, 1, 1.2103235, 1.9, 1.0606601)
+
 [node name="RimLight" type="SpotLight3D" parent="." unique_id=271086274]
 unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0.177153, -0.9841833, 0, 0.9841834, 0.177153, 1, 7.743604e-09, -4.302002e-08, -1.3503368, 1.9, 9.313228e-10)
 visible = false
-light_temperature_enabled = true
-light_temperature = 5600.0
 light_energy = 2.0
 shadow_enabled = true
 shadow_bias = 0.01
@@ -1713,8 +2048,6 @@ mesh = SubResource("CylinderMesh_0thei")
 unique_name_in_owner = true
 transform = Transform3D(0.7071067, 0.12526612, -0.6959228, 0, 0.9841834, 0.17715304, 0.7071068, -0.1252661, 0.6959227, -0.910997, 1.9, 1.0606601)
 visible = false
-light_temperature_enabled = true
-light_temperature = 5600.0
 light_energy = 0.75
 shadow_enabled = true
 shadow_bias = 0.01
@@ -1909,12 +2242,14 @@ text = "[b]Camera Studio Simulator[/b] lets you set up a camera and studio light
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Camera Section/MarginContainer_Camera/CameraVBox/CameraContent/LensContainer/50mm" to="." method="_on_50mm_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Camera Section/MarginContainer_Camera/CameraVBox/CameraContent/LensContainer/200mm" to="." method="_on_200mm_pressed"]
 [connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Camera Section/MarginContainer_Camera/CameraVBox/CameraContent/HBoxContainer/LensSlider" to="." method="_on_lens_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer/VBoxContainer/WhiteBalanceHeader" to="." method="_on_white_balance_header_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/PanelContainer/MarginContainer/VBoxContainer/WhiteBalanceContent/HBoxContainer4/CameraWBSlider" to="." method="_on_camera_wb_slider_value_changed"]
 [connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureHeader" to="." method="_on_exposure_header_toggled"]
 [connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer/ApertureSlider" to="ExposureController" method="_on_aperture_slider_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer2/ISOSlider" to="ExposureController" method="_on_iso_slider_value_changed"]
 [connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/ExaggerateNoise" to="ExposureController" method="_on_exaggerate_noise_toggled"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer3/ShutterSlider" to="ExposureController" method="_on_shutter_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer4/CameraWBSlider" to="." method="_on_camera_wb_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer5/ShutterAngleSpeedToggle" to="." method="_on_shutter_angle_speed_toggle_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterSpeedGroup/HBoxContainer3/ShutterSlider" to="ExposureController" method="_on_shutter_slider_value_changed"]
 [connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusHeader" to="." method="_on_focus_header_toggled"]
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/AutoFocus" to="CameraController" method="_on_auto_focus_pressed"]
 [connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/HBoxContainer/FocusDistSlider" to="CameraController" method="_on_focus_dist_slider_value_changed"]
@@ -1934,35 +2269,51 @@ text = "[b]Camera Studio Simulator[/b] lets you set up a camera and studio light
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel/TopBottomDiv/Viewers/HBoxContainer/MarginContainer4/VBoxContainer/AnimationButtons/PauseAnimation" to="." method="_on_pause_animation_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel/TopBottomDiv/Viewers/HBoxContainer/MarginContainer4/VBoxContainer/AnimationButtons/ResetAnimation" to="." method="_on_reset_animation_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel/TopBottomDiv/Viewers/HBoxContainer/MarginContainer4/VBoxContainer/SwapShirt" to="." method="_on_swap_shirt_pressed"]
-[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/PositionHeader" to="." method="_on_position_header_toggled"]
-[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/LookAtToggle" to="." method="_on_look_at_toggle_toggled"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer/DistanceSlider" to="." method="_on_camera_distance_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer2/HeightSlider" to="." method="_on_camera_height_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer3/LeftRightSlider" to="." method="_on_camera_left_right_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer4/YawSlider" to="." method="_on_camera_yaw_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/HBoxContainer5/PitchSlider" to="." method="_on_camera_ptich_slider_value_changed"]
-[connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer2/MarginContainer_Position/PositionVBox/Position Content/ResetButton" to="." method="_on_reset_button_pressed"]
-[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsHeader" to="." method="_on_lights_header_toggled"]
-[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeyLightHeader" to="." method="_on_keylight_header_toggled"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Angle Group/KeyAngleSlider" to="." method="_on_key_angle_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Dist Group/KeyDistSlider" to="." method="_on_key_dist_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Height Group/KeyHeightSlider" to="." method="_on_key_height_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Temp Group/KeyTempSlider" to="." method="_on_keytemp_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group/KeyIntSlider" to="." method="_on_key_int_slider_value_changed"]
-[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FillLightHeader" to="." method="_on_fill_light_header_toggled"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Angle Group/FillAngleSlider" to="." method="_on_fill_angle_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Dist Group/FillDistSlider" to="." method="_on_fill_dist_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Height Group/FillHeightSlider" to="." method="_on_fill_height_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Temp Group/FillTempSlider" to="." method="_on_fill_temp_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group/FillIntSlider" to="." method="_on_fill_int_slider_value_changed"]
-[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimLightHeader" to="." method="_on_rim_light_header_toggled"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Angle Group/RimAngleSlider" to="." method="_on_rim_angle_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Dist Group/RimDistSlider" to="." method="_on_rim_dist_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Height Group/RimHeightSlider" to="." method="_on_rim_height_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Temp Group/RimTempSlider" to="." method="_on_rim_temp_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group/RimIntSlider" to="." method="_on_rim_int_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/SubjectControls" to="." method="_on_subject_controls_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/SubjectContents/SubjectDistanceGroup/SubDistSlider" to="." method="_on_sub_dist_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPosHeader" to="." method="_on_position_header_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer/DistanceSlider" to="." method="_on_camera_distance_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer2/HeightSlider" to="." method="_on_camera_height_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/HBoxContainer3/LeftRightSlider" to="." method="_on_camera_left_right_slider_value_changed"]
+[connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Camera/MarginContainer_Position/PositionVBox/CamPos Content/MarginContainer/ResetCamPos" to="." method="_on_reset_cam_pos_pressed"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodHeader" to="." method="_on_tripod_header_toggled"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/LookAtToggle" to="." method="_on_look_at_toggle_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/PitchTiltGroup/PitchSlider" to="." method="_on_camera_ptich_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/YawPanGroup/YawSlider" to="." method="_on_camera_yaw_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/HBoxContainer/RollSlider" to="." method="_on_roll_slider_value_changed"]
+[connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/MarginContainer/ResetRotButton" to="." method="_on_reset_button_pressed"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Tripod/MarginContainer/VBoxContainer/TripodContents/TripodGroup/MarginContainer2/ShowSpiritLevel" to="." method="_on_show_spirit_level_toggled"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsHeader" to="." method="_on_lights_header_toggled"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/AutoOrient" to="." method="_on_auto_orient_toggled"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeyLightHeader" to="." method="_on_keylight_header_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Angle Group/KeyAngleSlider" to="." method="_on_key_angle_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Dist Group/KeyDistSlider" to="." method="_on_key_dist_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Height Group/KeyHeightSlider" to="." method="_on_key_height_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Temp Group/KeyTempSlider" to="." method="_on_keytemp_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group/KeyIntSlider" to="." method="_on_key_int_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Tilt Group/KeyTiltSlider" to="." method="_on_key_tilt_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Pan Group/KeyPanSlider" to="." method="_on_key_pan_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FillLightHeader" to="." method="_on_fill_light_header_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Angle Group/FillAngleSlider" to="." method="_on_fill_angle_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Dist Group/FillDistSlider" to="." method="_on_fill_dist_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Height Group/FillHeightSlider" to="." method="_on_fill_height_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Temp Group/FillTempSlider" to="." method="_on_fill_temp_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group/FillIntSlider" to="." method="_on_fill_int_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Tilt Group/FillTiltSlider" to="." method="_on_fill_tilt_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Pan Group/FillPanSlider" to="." method="_on_fill_pan_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimLightHeader" to="." method="_on_rim_light_header_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Angle Group/RimAngleSlider" to="." method="_on_rim_angle_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Dist Group/RimDistSlider" to="." method="_on_rim_dist_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Height Group/RimHeightSlider" to="." method="_on_rim_height_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Temp Group/RimTempSlider" to="." method="_on_rim_temp_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group/RimIntSlider" to="." method="_on_rim_int_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Tilt Group/RimTiltSlider" to="." method="_on_rim_tilt_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Pan Group/RimPanSlider" to="." method="_on_rim_pan_slider_value_changed"]
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/BottomPanel/MarginContainer/HBoxContainer/AttributionButton" to="." method="_on_attribution_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/BottomPanel/MarginContainer/HBoxContainer/HelpButton" to="." method="_on_help_button_pressed"]
 [connection signal="confirmed" from="SavePresetDialog" to="." method="_on_save_preset_dialog_confirmed"]
 [connection signal="close_requested" from="AcknowledgementsPopup" to="." method="_on_popup_window_close_requested"]
 [connection signal="close_requested" from="HelpDocsPopup" to="." method="_on_help_docs_popup_close_requested"]
+
+[editable path="SubViewport/Background_null/studioEnvironment_AKnie"]
+[editable path="Hollywood_vol3_assets_FromFab_LEDPanel_edit"]

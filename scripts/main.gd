@@ -1,7 +1,13 @@
 extends Node3D
 
 @export var settings : CinemaSettings
+@export var white_mat: Material
+@export var grey_mat: Material
+@export var charcoal_mat: Material
+@export var dappled_mat: Material
+@export var brick_mat: Material
 
+#Declare references
 @onready var viewport = %SubViewport
 
 @onready var Acknowl_popup = %AcknowledgementsPopup
@@ -15,17 +21,21 @@ extends Node3D
 
 @onready var info_label = %InfoLabel
 
+@onready var background_null = %Background_null
+@onready var cyc_mesh = %Cyc
+@onready var floor_mesh = %Floor
+
 @onready var camera_content = %CameraContent
 @onready var exposure_content = %ExposureContent
 @onready var focus_content = %FocusContent
-@onready var camera_position_content = %"Position Content"
+@onready var camera_position_content = %"CamPos Content"
 @onready var lights_content = %LightsContent
 
 @onready var key_light_header = %KeyLightHeader
 @onready var fill_light_header = %FillLightHeader
 @onready var rim_light_header = %RimLightHeader
 
-@onready var lens_label = %LensLabel
+@onready var lens_label = %lensLabel
 @onready var lens_slider = %LensSlider
 @onready var lens_num = %LensNum
 @onready var head_target = %Marker3D
@@ -37,50 +47,90 @@ extends Node3D
 @onready var camera_x_offset_slider = %LeftRightSlider
 @onready var camera_x_offset_num = %LeftRightNum
 @onready var auto_look_at_toggle = %LookAtToggle
+
 @onready var camera_yaw_slider = %YawSlider
 @onready var camera_yaw_num = %YawNum
 @onready var camera_pitch_slider = %PitchSlider
 @onready var camera_pitch_num = %PitchNum
+@onready var camera_roll_slider = %RollSlider
+@onready var camera_roll_num = %RollNum
+
+@onready var sub_dist_content = %SubjectContents
+@onready var sub_dist_slider = %SubDistSlider
+@onready var sub_dist_num = %SubDistNum
+
+@onready var spirit_level_toggle = %ShowSpiritLevel
+@onready var tripod_group = %TripodGroup
+@onready var tripod_content = %TripodContents
+@onready var white_balance_content = %WhiteBalanceContent
 
 @onready var camera_WB_slider = %CameraWBSlider
 @onready var camera_WB_num = %Camera_WBNum
 
-@onready var camera_reset = %ResetButton
+@onready var camera_rot_reset = %ResetRotButton
 
 @onready var overlays = %Overlays
 
+@onready var auto_orient_lights = %AutoOrient
 @onready var key_light = %KeyLight
 @onready var fill_light = %FillLight
 @onready var rim_light = %RimLight
 # (The scene's general "daylight" fill, %DirectionalLight3D, is a fixed 5600K
 # source, set in the scene.)
 
-@onready var key_angle_slider = %KeyAngleSlider
+@onready var key_angle_group = %"Key Angle Group"
+@onready var key_tilt_group = %"Key Tilt Group"
+@onready var key_pan_group = %"Key Pan Group"
+@onready var fill_angle_group = %"Fill Angle Group"
+@onready var fill_tilt_group = %"Fill Tilt Group"
+@onready var fill_pan_group = %"Fill Pan Group"
+@onready var rim_angle_group = %"Rim Angle Group"
+@onready var rim_tilt_group = %"Rim Tilt Group"
+@onready var rim_pan_group = %"Rim Pan Group"
+
+
 @onready var key_dist_slider = %KeyDistSlider
 @onready var key_height_slider = %KeyHeightSlider
 @onready var key_temp_slider = %KeyTempSlider
-@onready var key_angle_num = %KeyAngleNum
+
 @onready var key_dist_num = %KeyDistNum
 @onready var key_height_num = %KeyHeightNum
 @onready var key_temp_num = %KeyTempNum
+@onready var key_angle_slider = %KeyAngleSlider
+@onready var key_angle_num = %KeyAngleNum
+@onready var key_tilt_slider = %KeyTiltSlider
+@onready var key_tilt_num = %KeyTiltNum
+@onready var key_pan_slider = %KeyPanSlider
+@onready var key_pan_num = %KeyPanNum
 
-@onready var fill_angle_slider = %FillAngleSlider
+
 @onready var fill_dist_slider = %FillDistSlider
 @onready var fill_height_slider = %FillHeightSlider
 @onready var fill_temp_slider = %FillTempSlider
-@onready var fill_angle_num = %FillAngleNum
 @onready var fill_dist_num = %FillDistNum
 @onready var fill_height_num = %FillHeightNum
 @onready var fill_temp_num = %FillTempNum
+@onready var fill_angle_slider = %FillAngleSlider
+@onready var fill_angle_num = %FillAngleNum
+@onready var fill_tilt_slider =%FillTiltSlider
+@onready var fill_tilt_num = %FillTiltNum
+@onready var fill_pan_slider = %FillPanSlider
+@onready var fill_pan_num = %FillPanNum
 
-@onready var rim_angle_slider = %RimAngleSlider
+
+
 @onready var rim_dist_slider = %RimDistSlider
 @onready var rim_height_slider = %RimHeightSlider
 @onready var rim_temp_slider = %RimTempSlider
-@onready var rim_angle_num = %RimAngleNum
 @onready var rim_dist_num = %RimDistNum
 @onready var rim_height_num = %RimHeightNum
 @onready var rim_temp_num = %RimTempNum
+@onready var rim_angle_slider = %RimAngleSlider
+@onready var rim_angle_num = %RimAngleNum
+@onready var rim_tilt_slider = %RimTiltSlider
+@onready var rim_tilt_num = %RimTiltNum
+@onready var rim_pan_slider = %RimPanSlider
+@onready var rim_pan_num = %RimPanNum
 
 @onready var key_int_slider = %KeyIntSlider
 @onready var key_int_num = %KeyIntNum
@@ -94,14 +144,59 @@ extends Node3D
 @onready var camera_diagram = %CameraDiagram
 @onready var sensor_diagram = %SensorDiagram
 
+@onready var shutter_speed_group = %ShutterSpeedGroup
+@onready var shutter_angle_group = %"ShutterAngle Group"
+
+#References for light meshes 
+@onready var keylight_root = %Keylight_root
+@onready var keylight_height_pivot = %Keylight_height_pivot
+@onready var keylight_lamp_pivot = %Keylight_lamp_pivot
+@onready var keylight_stand_mesh = $Keylight_root/SM_Light_Stand_01a_LOD3_Stand
+@onready var keylight_extension_mesh = $Keylight_root/Keylight_height_pivot/extraStandCylinder
+@onready var keylight_bracket_mesh = $Keylight_root/Keylight_height_pivot/SM_Light_Stand_01a_LOD3_Bracket
+@onready var keylight_light_mesh = $Keylight_root/Keylight_height_pivot/Keylight_lamp_pivot/SM_Light_Stand_01a_LOD3_Light
+
+
+@onready var filllight_root = %Fill_root
+@onready var filllight_height_pivot = %Fill_height_pivot
+@onready var filllight_lamp_pivot = %Fill_lamp_pivot
+@onready var filllight_stand_mesh = $Fill_root/SM_Light_Stand_01a_LOD3_Stand
+@onready var filllight_extension_mesh = $Fill_root/Fill_height_pivot/extraStandCylinder
+@onready var filllight_bracket_mesh = $Fill_root/Fill_height_pivot/SM_Light_Stand_01a_LOD3_Bracket
+@onready var filllight_light_mesh = $Fill_root/Fill_height_pivot/Fill_lamp_pivot/SM_Light_Stand_01a_LOD3_Light
+
+
+
+@onready var rimlight_root = %Rim_root
+@onready var rimlight_height_pivot = %Rim_height_pivot
+@onready var rimlight_lamp_pivot = %Rim_lamp_pivot
+@onready var rimlight_stand_mesh = $Rim_root/SM_Light_Stand_01a_LOD3_Stand
+@onready var rimlight_extension_mesh = $Rim_root/Rim_height_pivot/extraStandCylinder
+@onready var rimlight_bracket_mesh = $Rim_root/Rim_height_pivot/SM_Light_Stand_01a_LOD3_Bracket
+@onready var rimlight_light_mesh = $Rim_root/Rim_height_pivot/Rim_lamp_pivot/SM_Light_Stand_01a_LOD3_Light
+
+
+
+#Set variable initial values
+
 var saved_manual_x_offset := 0.0
 var saved_manual_height := 1.2
 var saved_manual_pitch := 0.0
 var saved_manual_yaw := 0.0
+var saved_manual_roll := 0.0
+
+var background_default_z := 0.0
 
 var _last_dof_key = null
 var idle_animation # AvaIdle (scripts/ava_idle.gd), added in _ready
 
+var keylight_default_height := 0.0
+var filllight_default_height := 0.0
+var rimlight_default_height := 0.0
+
+var key_light_enabled := true
+var fill_light_enabled := false
+var rim_light_enabled := false
 
 func _process(_delta):
 	update_dof()
@@ -196,11 +291,56 @@ func _ready():
 	refresh_preset_list()
 	ensure_screenshot_directory()
 
+	background_default_z = background_null.position.z
+	cyc_mesh.material_override = grey_mat
+	floor_mesh.material_override = grey_mat
+
+	shutter_speed_group.visible = false
+	shutter_angle_group.visible = true
+	
+	tripod_group.visible = false
+	tripod_content.visible = true
+	sub_dist_content.visible = true
+	white_balance_content.visible = true
+
 	camera_content.visible = true
 	exposure_content.visible = true
 	focus_content.visible = true
 	camera_position_content.visible = true
 	lights_content.visible = true
+	
+	#Auto orient light rotation controls are on by default
+	key_angle_group.visible = true
+	fill_angle_group.visible = true
+	rim_angle_group.visible = true
+	
+	#Advanced light rotation controls are off by default
+	key_tilt_group.visible = false
+	key_pan_group.visible = false
+	fill_tilt_group.visible = false
+	fill_pan_group.visible = false
+	rim_tilt_group.visible = false
+	rim_pan_group.visible = false
+
+	keylight_default_height = keylight_height_pivot.position.y
+	filllight_default_height = filllight_height_pivot.position.y
+	rimlight_default_height = rimlight_height_pivot.position.y
+	
+	# Key light is on by default. Other light meshes are off
+	keylight_stand_mesh.visible = true
+	keylight_bracket_mesh.visible = true
+	keylight_extension_mesh.visible = true
+	keylight_light_mesh.visible = true
+
+	filllight_stand_mesh.visible = false
+	filllight_bracket_mesh.visible = false
+	filllight_extension_mesh.visible = false
+	filllight_light_mesh.visible = false
+
+	rimlight_stand_mesh.visible = false
+	rimlight_bracket_mesh.visible = false
+	rimlight_extension_mesh.visible = false
+	rimlight_light_mesh.visible = false
 
 	# Each light starts on or off to match its header checkbox in the scene
 	# (only the key light is ticked to begin with).
@@ -212,6 +352,8 @@ func _ready():
 
 
 func sync_sliders_to_data():
+	
+	
 	lens_slider.set_value_no_signal(settings.focal_length)
 	camera_distance_slider.set_value_no_signal(settings.camera_distance)
 	camera_height_slider.set_value_no_signal(settings.camera_height)
@@ -221,30 +363,39 @@ func sync_sliders_to_data():
 	camera_WB_slider.set_value_no_signal(settings.white_balance)
 
 	auto_look_at_toggle.set_pressed_no_signal(settings.auto_look_at)
-	camera_yaw_slider.editable = !settings.auto_look_at
-	camera_pitch_slider.editable = !settings.auto_look_at
-
+		
 	full_frame_btn.set_pressed_no_signal(settings.sensor_width == 36.0)
 	apsc_btn.set_pressed_no_signal(settings.sensor_width == 23.6)
 	mft_btn.set_pressed_no_signal(settings.sensor_width == 17.3)
 
+	auto_orient_lights.set_pressed_no_signal(settings.auto_orient_lights)
+	
 	key_angle_slider.set_value_no_signal(settings.key_angle)
 	key_dist_slider.set_value_no_signal(settings.key_distance)
 	key_height_slider.set_value_no_signal(settings.key_height)
 	key_temp_slider.set_value_no_signal(settings.key_temperature)
 	key_int_slider.set_value_no_signal(settings.key_intensity)
+	key_tilt_slider.set_value_no_signal(settings.key_tilt)
+	key_pan_slider.set_value_no_signal(settings.key_pan)
 
 	fill_angle_slider.set_value_no_signal(settings.fill_angle)
 	fill_dist_slider.set_value_no_signal(settings.fill_distance)
 	fill_height_slider.set_value_no_signal(settings.fill_height)
 	fill_temp_slider.set_value_no_signal(settings.fill_temperature)
 	fill_int_slider.set_value_no_signal(settings.fill_intensity)
+	fill_tilt_slider.set_value_no_signal(settings.fill_tilt)
+	fill_pan_slider.set_value_no_signal(settings.fill_pan)
 
 	rim_angle_slider.set_value_no_signal(settings.rim_angle)
 	rim_dist_slider.set_value_no_signal(settings.rim_distance)
 	rim_height_slider.set_value_no_signal(settings.rim_height)
 	rim_temp_slider.set_value_no_signal(settings.rim_temperature)
 	rim_int_slider.set_value_no_signal(settings.rim_intensity)
+	rim_tilt_slider.set_value_no_signal(settings.rim_tilt)
+	rim_pan_slider.set_value_no_signal(settings.rim_pan)
+	
+	sub_dist_slider.set_value_no_signal(settings.background_distance)
+	sub_dist_num.text = str(settings.background_distance)
 
 	camera_WB_num.text = str(int(settings.white_balance)) + "K"
 	lens_num.text = str(settings.focal_length) + "mm"
@@ -343,33 +494,175 @@ func get_light_position(subject_position, angle_deg, distance, height):
 
 func update_lights():
 
+	#KEY LIGHT CONTROLS - These modify both the light emitter
+	#and the light fixture (meshes)
+	
+	#Position controls
 	var subject_position = head_target.global_position
+	
+	keylight_height_pivot.position.y = (
+		keylight_default_height
+		+ (settings.key_height - 1.9)
+	)
 
-	key_light.global_position = get_light_position(
+	var key_position = get_light_position(
 		subject_position,
 		settings.key_angle,
 		settings.key_distance,
 		settings.key_height
 	)
-
-	fill_light.global_position = get_light_position(
+	
+	keylight_root.global_position = Vector3(
+		key_position.x,
+		0,
+		key_position.z
+	)
+	keylight_stand_mesh.visible = key_light_enabled and settings.key_height > 1.0
+	
+	#Rotation Controls
+	var key_direction = subject_position - key_position
+	
+	#AUTO LOOK AT ON
+	if settings.auto_orient_lights:
+		#PAN
+		var key_pan = atan2(
+			key_direction.x, 
+			key_direction.z
+			) + PI
+	
+		#TILT
+		var key_horizontal_distance = Vector2(
+			key_direction.x,
+			key_direction.z
+		).length()
+		
+		var key_tilt = atan2(
+			key_direction.y,
+			key_horizontal_distance
+		)
+		
+		keylight_height_pivot.rotation.y = key_pan
+		keylight_lamp_pivot.rotation.x = key_tilt
+		
+	#MANUAL / AUTO LOOK AT OFF
+	else:
+		keylight_height_pivot.rotation.y = deg_to_rad(settings.key_pan)
+		keylight_lamp_pivot.rotation.x = deg_to_rad(settings.key_tilt)
+		key_light.rotation.y = deg_to_rad(settings.key_pan)
+		key_light.rotation.x = deg_to_rad(settings.key_tilt)
+	
+	# FILL LIGHT CONTROLS - these modify both the light emitter
+	# and the light fixture (meshes)
+	#Position controls
+	filllight_height_pivot.position.y = (
+		filllight_default_height
+		+ (settings.fill_height - 1.9)
+	)
+	
+	var fill_position = get_light_position(
 		subject_position,
 		settings.fill_angle,
 		settings.fill_distance,
 		settings.fill_height
 	)
 
-	rim_light.global_position = get_light_position(
+	filllight_root.global_position = Vector3(
+		fill_position.x,
+		0,
+		fill_position.z
+	)
+	
+	filllight_stand_mesh.visible = fill_light_enabled and settings.fill_height > 1.0
+	
+	#Rotation controls
+	var fill_direction = subject_position - fill_position
+	
+	#AUTO LOOK AT
+	if settings.auto_orient_lights:
+		#PAN
+		var fill_pan = atan2(
+			fill_direction.x,
+			fill_direction.z
+		) + PI
+		
+		#TILT
+		var fill_horizontal_distance = Vector2(
+			fill_direction.x,
+			fill_direction.z
+		).length()
+		
+		var fill_tilt = atan2(
+			fill_direction.y,
+			fill_horizontal_distance
+		)
+		
+		filllight_height_pivot.rotation.y = fill_pan
+		filllight_lamp_pivot.rotation.x = fill_tilt
+		
+	#MANUAL / AUTO LOOK AT OFF
+	else:
+		filllight_height_pivot.rotation.y = deg_to_rad(settings.fill_pan)
+		filllight_lamp_pivot.rotation.x = deg_to_rad(settings.fill_tilt)
+		fill_light.rotation.y = deg_to_rad(settings.fill_pan)
+		fill_light.rotation.x = deg_to_rad(settings.fill_tilt)
+
+#RIM LIGHT CONTROLS - these modify both the light emitter and the
+#light fixture (meshes)
+
+	#Position controls
+	rimlight_height_pivot.position.y = (
+		rimlight_default_height
+		+ (settings.rim_height - 1.9)
+	)
+	
+	var rim_position = get_light_position(
 		subject_position,
 		settings.rim_angle,
 		settings.rim_distance,
 		settings.rim_height
 	)
-
-	key_light.look_at(subject_position)
-	fill_light.look_at(subject_position)
-	rim_light.look_at(subject_position)
-
+	
+	rimlight_root.global_position = Vector3(
+		rim_position.x,
+		0,
+		rim_position.z
+	)
+	#Visibility of stand when light is low
+	rimlight_stand_mesh.visible = rim_light_enabled and settings.rim_height > 1.0
+	
+	#Rotation controls
+	var rim_direction = subject_position - rim_position
+	
+	# AUTO LOOK AT ON
+	if settings.auto_orient_lights:
+		#PAN
+		var rim_pan = atan2(
+			rim_direction.x,
+			rim_direction.z
+		) + PI
+		
+		#TILT
+		var rim_horizontal_distance = Vector2(
+			rim_direction.x,
+			rim_direction.z
+		).length()
+		
+		var rim_tilt = atan2(
+			rim_direction.y,
+			rim_horizontal_distance
+		)
+		
+		rimlight_height_pivot.rotation.y = rim_pan
+		rimlight_lamp_pivot.rotation.x = rim_tilt
+		
+	#MANUAL / AUTO LOOK AT OFF
+	else:
+		rimlight_height_pivot.rotation.y = deg_to_rad(settings.rim_pan)
+		rimlight_lamp_pivot.rotation.x = deg_to_rad(settings.rim_tilt)
+		rim_light.rotation.y = deg_to_rad(settings.rim_pan)
+		rim_light.rotation.x = deg_to_rad(settings.rim_tilt)
+		
+	# SET VALUES
 	camera_diagram.key_angle = settings.key_angle
 	camera_diagram.fill_angle = settings.fill_angle
 	camera_diagram.rim_angle = settings.rim_angle
@@ -387,6 +680,13 @@ func update_lights():
 	key_angle_num.text = str(settings.key_angle)
 	fill_angle_num.text = str(settings.fill_angle)
 	rim_angle_num.text = str(settings.rim_angle)
+	
+	key_tilt_num.text = str(settings.key_tilt)
+	key_pan_num.text = str(settings.key_pan)
+	fill_tilt_num.text = str(settings.fill_tilt)
+	fill_pan_num.text = str(settings.fill_pan)
+	rim_tilt_num.text = str(settings.rim_tilt)
+	rim_pan_num.text = str(settings.rim_pan)
 
 	camera_diagram.queue_redraw()
 	update_info_label()
@@ -462,7 +762,7 @@ func update_camera_position():
 		camera.rotation_degrees = Vector3(
 			settings.camera_pitch,
 			settings.camera_yaw,
-			0
+			settings.camera_roll
 		)
 
 	camera_diagram.camera_distance = settings.camera_distance * 20
@@ -471,6 +771,7 @@ func update_camera_position():
 	camera_distance_num.text = str(settings.camera_distance) + "m"
 	camera_yaw_num.text = str(settings.camera_yaw)
 	camera_pitch_num.text = str(settings.camera_pitch)
+	camera_roll_num.text = str(settings.camera_roll)
 	camera_x_offset_num.text = str(settings.camera_x_offset)
 	update_info_label()
 
@@ -501,23 +802,79 @@ func _on_camera_left_right_slider_value_changed(value: float) -> void:
 	update_camera_position()
 
 
+#TO DO: Delete this function as the keylight is now a child of the keylight root
+#func update_light_rotation(
+#	light: Node3D,
+#	target: Vector3, 
+#	tilt: float, 
+#	pan: float
+#	):
+#		#First aim at the subject
+#		light.look_at(target)
+#		
+#		#Then apply offsets if auto-orient is disabled
+#		if !settings.auto_orient_lights:
+#			light.rotate_object_local(
+#				Vector3.UP,
+#				deg_to_rad(pan)
+#			)
+#			
+#			light.rotate_object_local(
+#				Vector3.RIGHT,
+#				deg_to_rad(tilt)
+#			)
+
+func _on_auto_orient_toggled(toggled_on: bool) -> void:
+	
+	#Note about below:
+	#I have disabled the pan values as these are world space,
+	#not local space, so the values that appeared in the UI
+	#were confusing for the user.
+	#Disabling this means that the pan values work from a 0
+	#middle point. 
+	if !toggled_on:
+		settings.key_tilt = key_light.rotation_degrees.x
+		#settings.key_pan = key_light.rotation_degrees.y
+		settings.key_pan = 0
+		
+		settings.fill_tilt = fill_light.rotation_degrees.x
+		#settings.fill_pan = fill_light.rotation_degrees.y
+		settings.fill_pan = 0
+		
+		settings.rim_tilt = rim_light.rotation_degrees.x
+		#settings.rim_pan = rim_light.rotation_degrees.y
+		settings.rim_pan = 0
+		
+	settings.auto_orient_lights = toggled_on
+	
+	key_tilt_group.visible = !toggled_on
+	key_pan_group.visible = !toggled_on
+	
+	fill_tilt_group.visible = !toggled_on
+	fill_pan_group.visible = !toggled_on
+	
+	rim_tilt_group.visible = !toggled_on
+	rim_pan_group.visible = !toggled_on
+	
+	update_lights()
+
 func _on_look_at_toggle_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		saved_manual_x_offset = settings.camera_x_offset
 		saved_manual_height = settings.camera_height
 		saved_manual_pitch = settings.camera_pitch
 		saved_manual_yaw = settings.camera_yaw
+		saved_manual_roll = settings.camera_roll
 
 	settings.auto_look_at = toggled_on
+	tripod_group.visible = !toggled_on
 
 	if !toggled_on:
 		settings.camera_x_offset = saved_manual_x_offset
 		settings.camera_height = saved_manual_height
 		settings.camera_pitch = saved_manual_pitch
 		settings.camera_yaw = saved_manual_yaw
-
-	camera_yaw_slider.editable = !toggled_on
-	camera_pitch_slider.editable = !toggled_on
+		settings.camera_roll = saved_manual_roll
 
 	update_camera_position()
 
@@ -525,11 +882,15 @@ func _on_look_at_toggle_toggled(toggled_on: bool) -> void:
 func _on_camera_yaw_slider_value_changed(value: float) -> void:
 	settings.camera_yaw = value
 	update_camera_position()
-
-
+	
 func _on_camera_ptich_slider_value_changed(value: float) -> void:
 	settings.camera_pitch = value
 	update_camera_position()
+	
+func _on_roll_slider_value_changed(value: float) -> void:
+	settings.camera_roll = value
+	update_camera_position()
+	overlays.queue_redraw()
 
 
 
@@ -548,10 +909,19 @@ func _on_camera_wb_slider_value_changed(value: float) -> void:
 # processing. A light that matches the white balance records as neutral, a
 # warmer one orange and a cooler one blue.
 func update_white_balance():
+	print("KEY LIGHT:", key_light)
+	print("TEMP:", settings.key_temperature)
+	
+	key_light.light_temperature_enabled = true
+	fill_light.light_temperature_enabled = true
+	rim_light.light_temperature_enabled = true
+	
 	key_light.light_temperature = settings.key_temperature
 	fill_light.light_temperature = settings.fill_temperature
 	rim_light.light_temperature = settings.rim_temperature
+	
 	camera.attributes.white_balance_temperature = settings.white_balance
+	
 	key_temp_num.text = str(int(settings.key_temperature)) + "K"
 	fill_temp_num.text = str(int(settings.fill_temperature)) + "K"
 	rim_temp_num.text = str(int(settings.rim_temperature)) + "K"
@@ -586,6 +956,16 @@ func _on_position_header_toggled(toggled_on: bool) -> void:
 
 func _on_lights_header_toggled(toggled_on: bool) -> void:
 	lights_content.visible = toggled_on
+
+func _on_subject_controls_toggled(toggled_on: bool) -> void:
+	sub_dist_content.visible = toggled_on
+
+func _on_tripod_header_toggled(toggled_on: bool) -> void:
+	tripod_content.visible = toggled_on
+
+func _on_white_balance_header_toggled(toggled_on: bool) -> void:
+	white_balance_content.visible = toggled_on
+
 
 
 
@@ -650,6 +1030,7 @@ func apply_settings():
 	set_lens(settings.focal_length)
 	update_camera_position()
 	update_lights()
+	update_background_position()
 	update_light_intensities()
 	update_white_balance()
 	exposure_controller.sync_from_settings()
@@ -834,10 +1215,25 @@ func _confirm_overwrite(preset_name : String):
 	dialog.popup_centered()
 
 
-# Reset camera settings only
+# Reset camera rotation only
 func _on_reset_button_pressed() -> void:
+	reset_camera_rotation()
+
+#Reset camera position only
+func _on_reset_cam_pos_pressed() -> void:
 	reset_camera_position()
 
+func reset_camera_rotation():
+	var defaults = load("res://data/default_settings.tres") as CinemaSettings
+	
+	if defaults == null:
+		return
+		
+	settings.camera_yaw = defaults.camera_yaw
+	settings.camera_pitch = defaults.camera_pitch
+	settings.camera_roll = defaults.camera_roll
+	
+	apply_settings()
 
 func reset_camera_position():
 	var defaults = load("res://data/default_settings.tres") as CinemaSettings
@@ -849,10 +1245,6 @@ func reset_camera_position():
 	settings.camera_height = defaults.camera_height
 	settings.camera_x_offset = defaults.camera_x_offset
 
-	settings.camera_yaw = defaults.camera_yaw
-	settings.camera_pitch = defaults.camera_pitch
-
-	settings.auto_look_at = defaults.auto_look_at
 	apply_settings()
 
 # Subject animation buttons
@@ -897,19 +1289,37 @@ func _set_light_enabled(light: Light3D, sliders: Array, content: Control, on: bo
 	if is_node_ready():
 		update_info_label()
 
+
+
+
 func _on_keylight_header_toggled(toggled_on: bool) -> void:
 	_set_light_enabled(key_light, [key_angle_slider, key_dist_slider, key_height_slider, key_temp_slider, key_int_slider], %KeylightContent, toggled_on)
 	camera_diagram.show_key_light = toggled_on
+	keylight_stand_mesh.visible = toggled_on
+	keylight_bracket_mesh.visible = toggled_on
+	keylight_extension_mesh.visible = toggled_on
+	keylight_light_mesh.visible = toggled_on
+	key_light_enabled = toggled_on
 	camera_diagram.queue_redraw()
 
 func _on_fill_light_header_toggled(toggled_on: bool) -> void:
 	_set_light_enabled(fill_light, [fill_angle_slider, fill_dist_slider, fill_height_slider, fill_temp_slider, fill_int_slider], %FilllightContent, toggled_on)
 	camera_diagram.show_fill_light = toggled_on
+	filllight_stand_mesh.visible = toggled_on
+	filllight_bracket_mesh.visible = toggled_on
+	filllight_extension_mesh.visible = toggled_on
+	filllight_light_mesh.visible = toggled_on
+	fill_light_enabled = toggled_on
 	camera_diagram.queue_redraw()
 
 func _on_rim_light_header_toggled(toggled_on: bool) -> void:
 	_set_light_enabled(rim_light, [rim_angle_slider, rim_dist_slider, rim_height_slider, rim_temp_slider, rim_int_slider], %RimlightContent, toggled_on)
 	camera_diagram.show_rim_light = toggled_on
+	rimlight_stand_mesh.visible = toggled_on
+	rimlight_bracket_mesh.visible = toggled_on
+	rimlight_extension_mesh.visible = toggled_on
+	rimlight_light_mesh.visible = toggled_on
+	rim_light_enabled = toggled_on
 	camera_diagram.queue_redraw()
 
 
@@ -923,6 +1333,10 @@ func _on_rule_of_thirds_checkbox_toggled(toggled_on: bool) -> void:
 
 func _on_title_safe_toggled(toggled_on: bool) -> void:
 	overlays.show_title_safe = toggled_on
+	overlays.queue_redraw()
+	
+func _on_show_spirit_level_toggled(toggled_on: bool) -> void:
+	overlays.show_spirit_level = toggled_on
 	overlays.queue_redraw()
 
 
@@ -967,3 +1381,75 @@ func _on_window_resized():
 # then asks the page to leave.
 func is_canvas_fullscreen() -> bool:
 	return DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+
+
+func _on_key_tilt_slider_value_changed(value: float) -> void:
+	settings.key_tilt = value
+	update_lights()
+
+func _on_key_pan_slider_value_changed(value: float) -> void:
+	settings.key_pan = value
+	update_lights()
+
+func _on_fill_tilt_slider_value_changed(value: float) -> void:
+	settings.fill_tilt = value
+	update_lights()
+
+func _on_rim_tilt_slider_value_changed(value: float) -> void:
+	settings.rim_tilt = value
+	update_lights()	
+
+func _on_fill_pan_slider_value_changed(value: float) -> void:
+	settings.fill_pan = value
+	update_lights()
+
+func _on_rim_pan_slider_value_changed(value: float) -> void:
+	settings.rim_pan = value
+	update_lights()
+
+## TO DO - Shutter angle currently doesn't do anything. It just toggles on and off
+func _on_shutter_angle_speed_toggle_toggled(toggled_on: bool) -> void:
+	shutter_speed_group.visible = toggled_on
+	shutter_angle_group.visible = !toggled_on
+
+
+func update_background_position():
+	background_null.position.z = (
+		background_default_z - settings.background_distance
+	)
+	#background_mesh.material_override = brick_bg_material
+	#match settings.background_material:
+	#	0:
+	#		background_mesh.material_override = grey_bg_material
+	#	1:
+	#		background_mesh.material_override = white_bg_material
+	#	2:
+	#		background_mesh.material_override = brick_bg_material
+	#	3:
+	#		background_mesh.material_override = concrete_bg_material
+
+func _on_sub_dist_slider_value_changed(value: float) -> void:
+	settings.background_distance = value
+	sub_dist_num.text = str(settings.background_distance)
+	update_background_position()
+
+
+func _on_grey_bg_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		cyc_mesh.material_override = grey_mat
+		floor_mesh.material_override = grey_mat
+
+func _on_white_bg_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		cyc_mesh.material_override = white_mat
+		floor_mesh.material_override = white_mat
+
+func _on_brick_bg_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		cyc_mesh.material_override = brick_mat
+		floor_mesh.material_override = brick_mat
+
+func _on_dappled_bg_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		cyc_mesh.material_override = dappled_mat
+		floor_mesh.material_override = dappled_mat

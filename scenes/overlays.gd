@@ -3,6 +3,12 @@ extends Control
 @export var show_grid := false
 @export var show_action_safe := false
 @export var show_title_safe := false
+@export var show_spirit_level := false
+
+@onready var main = get_tree().root.find_child("Main",true,false)
+var settings:
+	get:
+			return main.settings
 
 func _draw():
 	var w = size.x
@@ -71,3 +77,44 @@ func _draw():
 			false,
 			2
 		)
+		
+	# Spirit level Show
+	if show_spirit_level and !settings.auto_look_at:
+		draw_spirit_level()
+		
+func draw_spirit_level():
+
+	var center = Vector2(
+		size.x / 2,
+		size.y / 2
+	)
+
+	var length = size.y
+
+	var roll = settings.camera_roll
+
+	var angle = deg_to_rad(roll)
+
+	var direction = Vector2.RIGHT.rotated(angle)
+
+	var left = center - direction * (length / 2)
+	var right = center + direction * (length / 2)
+
+	var color = Color.WHITE
+
+	if abs(roll) <= 1.0:
+		color = Color.GREEN
+
+	draw_line(
+		left,
+		right,
+		color,
+		4
+	)
+
+	draw_line(
+		Vector2(center.x, center.y - 12),
+		Vector2(center.x, center.y + 12),
+		Color(1, 1, 1, 0.5),
+		2
+	)

@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cthj8nxbsplj8"]
+
+[ext_resource type="Texture2D" uid="uid://3ocb173obn8c" path="res://assets/Dusty_Concrete_Floor_wckscdz_2K_BaseColor.jpg" id="1_rqa3y"]
+[ext_resource type="Texture2D" uid="uid://bjpwvg30dkykl" path="res://assets/Dusty_Concrete_Floor_wckscdz_2K_Normal.jpg" id="2_tt1q6"]
+[ext_resource type="Texture2D" uid="uid://n2m8qcp45bd2" path="res://assets/Dusty_Concrete_Floor_wckscdz_2K_Roughness.jpg" id="3_220gx"]
+
+[resource]
+albedo_texture = ExtResource("1_rqa3y")
+roughness_texture = ExtResource("3_220gx")
+normal_enabled = true
+normal_texture = ExtResource("2_tt1q6")
+uv1_scale = Vector3(20, 20, 20)

@@ -14,6 +14,7 @@ var subject_position = Vector2.ZERO
 var key_angle = 45.0
 var fill_angle = 135.0
 var rim_angle = 180.0
+var camera_direction = Vector2.UP
 
 var key_distance = 4.0
 var fill_distance = 3.0
@@ -36,29 +37,31 @@ func _draw():
 	)
 
 	var camera_position = Vector2 (
-		subject_position.x,
+		subject_position.x + settings.camera_x_offset * 20 * scale_factor,
 		subject_position.y + camera_distance
 	)
+	
+	var camera_direction: Vector2
+	
+	if settings.auto_look_at:
+		camera_direction = (
+			subject_position - camera_position).normalized()
+	else:
+		camera_direction = Vector2.UP.rotated(
+			deg_to_rad(-settings.camera_yaw))
 
 	var cone_length = 250.0 * scale_factor
+	var half_angle = deg_to_rad(current_fov / 2.0)
+	var left_dir = camera_direction.rotated(-half_angle)
+	var right_dir = camera_direction.rotated(half_angle)
+	var top_point = camera_position + left_dir * cone_length
+	var bottom_point = camera_position + right_dir * cone_length
 
 	draw_circle(
 	camera_position,
 	8 * scale_factor,
 	Color.YELLOW
 )
-
-	var half_angle = deg_to_rad(current_fov / 2.0)
-
-	var top_point = camera_position + Vector2(
-	sin(-half_angle) * cone_length,
-	-cos(-half_angle) * cone_length
-)
-
-	var bottom_point = camera_position + Vector2(
-		sin(half_angle) * cone_length,
-		-cos(half_angle) * cone_length
-	)
 
 	draw_line(
 		camera_position,
@@ -73,7 +76,6 @@ func _draw():
 		Color("#4DA6FF"),
 		4 * scale_factor
 	)
-
 	
 	draw_circle(
 	subject_position,
@@ -95,21 +97,24 @@ func _draw():
 		draw_light(
 			key_angle,
 			key_distance,
-			Color.YELLOW
+			Color.YELLOW,
+			settings.key_pan
 		)
 
 	if show_fill_light:
 		draw_light(
 			fill_angle,
 			fill_distance,
-			Color.CYAN
+			Color.CYAN,
+			settings.fill_pan
 		)
 
 	if show_rim_light:
 		draw_light(
 			rim_angle,
 			rim_distance,
-			Color.MAGENTA
+			Color.MAGENTA,
+			settings.rim_pan
 		)
 
 
@@ -122,12 +127,16 @@ func update_label():
 		+ "\nDistance: "
 		+ str(snapped(settings.camera_distance, 0.1))
 		+ "m"
+		+ "\nLights: "
+		+ ("Auto Orient" if settings.auto_orient_lights else "Manual Orient"
+		)
 	)
 
 func draw_light(
 	light_angle,
 	light_distance,
-	color
+	color,
+	light_pan
 ):
 
 	var angle_rad = deg_to_rad(light_angle)
@@ -136,11 +145,17 @@ func draw_light(
 		cos(angle_rad) * light_distance * 40 * scale_factor,
 		sin(angle_rad) * light_distance * 40 * scale_factor
 	)
+	
+	var direction: Vector2
+	var base_direction = (subject_position - light_position).normalized()
+	
+	if settings.auto_orient_lights:
+		direction = base_direction
+	else:
+			direction = base_direction.rotated(deg_to_rad(-light_pan))
 
 	var cone_length = 40.0 * scale_factor
 	var cone_width = 20.0 * scale_factor
-
-	var direction = (subject_position - light_position).normalized()
 
 	var perpendicular = Vector2(
 		-direction.y,
@@ -148,10 +163,15 @@ func draw_light(
 	)
 
 	var left = light_position + perpendicular * cone_width
-
 	var right = light_position - perpendicular * cone_width
-
 	var tip = light_position + direction * cone_length
+
+	draw_line(
+		light_position,
+		light_position + direction * 80 * scale_factor,
+		color,
+		2 * scale_factor
+	)
 
 	draw_colored_polygon(
 		PackedVector2Array([

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bq01jcbv26nse"]
+
+[ext_resource type="Texture2D" uid="uid://bqq6pxar73ihf" path="res://assets/studioEnvironment_AKnie_Brick_Wall_Worn_sexkaitb_2K_BaseColor.jpg" id="1_dqev8"]
+[ext_resource type="Texture2D" uid="uid://bbthqcmvxsjhj" path="res://assets/studioEnvironment_new_Brick_Wall_Worn_sexkaitb_2K_Normal.jpg" id="2_a3v2m"]
+[ext_resource type="Texture2D" uid="uid://btsg50fhev3j1" path="res://assets/studioEnvironment_new_Brick_Wall_Worn_sexkaitb_2K_Specular.jpg" id="3_1eic3"]
+
+[resource]
+albedo_texture = ExtResource("1_dqev8")
+roughness_texture = ExtResource("3_1eic3")
+roughness_texture_channel = 3
+normal_enabled = true
+normal_scale = 7.97
+normal_texture = ExtResource("2_a3v2m")
+uv1_scale = Vector3(10, 20, 20)

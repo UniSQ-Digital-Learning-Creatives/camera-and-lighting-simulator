@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Camera Studio Simulator"
-run/main_scene="uid://2hkyi7q01hqa"
+run/main_scene="uid://cd7wdg6end0k6"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(1, 0.7058824, 0.28235295, 1)
 boot_splash/stretch_mode=4
@@ -31,6 +31,10 @@ file_logging/enable_file_logging=true
 window/size/viewport_width=1656
 window/size/viewport_height=968
 window/stretch/mode="canvas_items"
+
+[editor]
+
+default_folders/materials="res://materials"
 
 [gui]
 
@@ -79,6 +83,7 @@ camera/depth_of_field/depth_of_field_use_jitter=true
 anti_aliasing/screen_space_roughness_limiter/amount=1.0
 anti_aliasing/screen_space_roughness_limiter/limit=0.2
 environment/subsurface_scattering/subsurface_scattering_quality=2
+viewport/transparent_background=true
 anti_aliasing/quality/screen_space_aa=2
 lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv=1
 lights_and_shadows/positional_shadow/atlas_quadrant_1_subdiv=1
