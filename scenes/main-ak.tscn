@@ -32,10 +32,22 @@
 [ext_resource type="ArrayMesh" uid="uid://dk6rc4vaq7kbh" path="res://assets/containerBox.obj" id="29_wdluk"]
 
 [sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_povcam"]
+white_balance_temperature = 5600.0
+grain_enabled = true
+grain_type = 2
+grain_intensity = 4.0
+chromatic_aberration_strength = 10.0
+starburst_strength = 100.0
+longitudinal_chromatic_aberration_strength = 0.0
+panini_enabled = true
+sensor_format = 6
+sensor_size = Vector2(36, 20.25)
 frustum_focus_distance = 5.0
 frustum_focal_length = 50.0
 frustum_near = 0.001
 frustum_far = 20.0
+dof_physical_blur_size = true
+dof_legacy_gather = true
 exposure_aperture = 8.0
 
 [sub_resource type="Environment" id="Environment_40dvd"]
@@ -49,6 +61,8 @@ ssao_intensity = 1.5
 ssao_detail = 0.8
 ssao_light_affect = 0.15
 ssil_enabled = true
+grading_enabled = true
+grading_vibrance = 0.39
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdluk"]
 albedo_color = Color(0, 0, 0, 1)
@@ -272,10 +286,15 @@ cull_mask = 1
 attributes = SubResource("CameraAttributesPhysical_povcam")
 current = true
 fov = 26.991465
+monitoring_visible_in_output = true
+autofocus_mode = 2
+autofocus_target = NodePath("../../Subject/Marker3D")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=625592752]
 unique_name_in_owner = true
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_temperature_enabled = true
+light_temperature = 5600.0
 light_energy = 0.15
 shadow_enabled = true
 shadow_reverse_cull_face = true
@@ -298,7 +317,6 @@ mesh = ExtResource("4_x8nv5")
 unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 3.996247)
 material_override = ExtResource("7_puwby")
-cast_shadow = 0
 mesh = ExtResource("5_ullix")
 surface_material_override/0 = ExtResource("7_puwby")
 
@@ -715,6 +733,7 @@ layout_mode = 2
 text = "Shutter Angle"
 
 [node name="ShutterAngleSpeedToggle" type="CheckButton" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer5" unique_id=1632782543]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_icons/unchecked_disabled = SubResource("DPITexture_pruai")
 
@@ -769,11 +788,16 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 17
 
-[node name="HSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group/HBoxContainer4" unique_id=623069737]
+[node name="ShutterAngleSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group/HBoxContainer4" unique_id=623069737]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+max_value = 6.0
+value = 4.0
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group/HBoxContainer4" unique_id=1971703222]
+[node name="ShutterAngleNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group/HBoxContainer4" unique_id=1971703222]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 text = "Num"
@@ -1175,8 +1199,8 @@ text = "Swap Shirt"
 
 [node name="OverlayStats" type="VBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel" unique_id=1769565706]
 custom_minimum_size = Vector2(170, 0)
-custom_maximum_size = Vector2(170, -1)
 layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel/OverlayStats" unique_id=295292308]
 layout_mode = 2
@@ -1760,6 +1784,7 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 text = "Intensity"
 
 [node name="KeyIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group" unique_id=1705383947]
@@ -1767,6 +1792,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 mouse_default_cursor_shape = 2
 max_value = 10.0
 step = 0.1
@@ -1774,9 +1800,10 @@ value = 1.0
 
 [node name="KeyIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent/Key Int Group" unique_id=1778699138]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(30, 0)
-custom_maximum_size = Vector2(30, -1)
+custom_minimum_size = Vector2(46, 0)
+custom_maximum_size = Vector2(46, -1)
 layout_mode = 2
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 text = "Num"
 
 [node name="Key Tilt Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/KeylightContent" unique_id=1482931767]
@@ -1952,12 +1979,14 @@ layout_mode = 2
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 text = "Intensity"
 
 [node name="FillIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group" unique_id=1590545939]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 mouse_default_cursor_shape = 2
 max_value = 10.0
 step = 0.1
@@ -1965,10 +1994,11 @@ value = 1.0
 
 [node name="FillIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent/Fill Int Group" unique_id=1050994077]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(30, 0)
-custom_maximum_size = Vector2(30, -1)
+custom_minimum_size = Vector2(46, 0)
+custom_maximum_size = Vector2(46, -1)
 propagate_maximum_size = true
 layout_mode = 2
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 text = "Num"
 
 [node name="Fill Tilt Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/FilllightContent" unique_id=1530987333]
@@ -2144,12 +2174,14 @@ layout_mode = 2
 custom_minimum_size = Vector2(40, 0)
 custom_maximum_size = Vector2(40, -1)
 layout_mode = 2
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 text = "Intensity"
 
 [node name="RimIntSlider" type="HSlider" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group" unique_id=888720717]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 mouse_default_cursor_shape = 2
 max_value = 10.0
 step = 0.1
@@ -2157,10 +2189,11 @@ value = 1.0
 
 [node name="RimIntNum" type="Label" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent/Rim Int Group" unique_id=865914645]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(30, 0)
-custom_maximum_size = Vector2(30, -1)
+custom_minimum_size = Vector2(46, 0)
+custom_maximum_size = Vector2(46, -1)
 propagate_maximum_size = true
 layout_mode = 2
+tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 text = "Temperature"
 
 [node name="Rim Tilt Group" type="HBoxContainer" parent="CanvasLayer/Control/OverallUI/MainLayout/RightPanel/ScrollContainer/VBoxContainer/Lights/MarginContainer/VBoxContainer2/LightsContent/RimlightContent" unique_id=849240956]
@@ -2464,7 +2497,7 @@ shadow_enabled = true
 shadow_bias = 0.01
 shadow_normal_bias = 0.5
 shadow_blur = 3.0
-spot_range = 10.0
+spot_range = 25.0
 spot_angle = 55.0
 spot_angle_attenuation = 3.0
 
@@ -2506,7 +2539,7 @@ shadow_enabled = true
 shadow_bias = 0.01
 shadow_normal_bias = 0.5
 shadow_blur = 3.0
-spot_range = 10.0
+spot_range = 25.0
 spot_angle = 55.0
 spot_angle_attenuation = 3.0
 
@@ -2548,7 +2581,7 @@ shadow_enabled = true
 shadow_bias = 0.01
 shadow_normal_bias = 0.5
 shadow_blur = 3.0
-spot_range = 10.0
+spot_range = 25.0
 spot_angle = 55.0
 spot_angle_attenuation = 3.0
 
@@ -2578,6 +2611,7 @@ mesh = SubResource("ArrayMesh_rx5ec")
 [connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/ExaggerateNoise" to="ExposureController" method="_on_exaggerate_noise_toggled"]
 [connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/HBoxContainer5/ShutterAngleSpeedToggle" to="." method="_on_shutter_angle_speed_toggle_toggled"]
 [connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterSpeedGroup/HBoxContainer3/ShutterSlider" to="ExposureController" method="_on_shutter_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Exposure Section/MarginContainer_Exposure/ExposureVBox/ExposureContent/VBoxContainer/ShutterAngle Group/HBoxContainer4/ShutterAngleSlider" to="ExposureController" method="_on_shutter_angle_slider_value_changed"]
 [connection signal="toggled" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusHeader" to="." method="_on_focus_header_toggled"]
 [connection signal="pressed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/AutoFocus" to="CameraController" method="_on_auto_focus_pressed"]
 [connection signal="value_changed" from="CanvasLayer/Control/OverallUI/MainLayout/Left Panel/ScrollContainer/CameraVBox/Focus Section/MarginContainer_Focus/FocusVBox/FocusContent/HBoxContainer/FocusDistSlider" to="CameraController" method="_on_focus_dist_slider_value_changed"]

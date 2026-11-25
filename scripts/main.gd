@@ -144,8 +144,6 @@ extends Node3D
 @onready var camera_diagram = %CameraDiagram
 @onready var sensor_diagram = %SensorDiagram
 
-@onready var shutter_speed_group = %ShutterSpeedGroup
-@onready var shutter_angle_group = %"ShutterAngle Group"
 
 #References for light meshes 
 @onready var keylight_root = %Keylight_root
@@ -213,6 +211,30 @@ func _process(_delta):
 # drawn the way this app's look was tuned; turn it off for the engine's
 # newer, more exact drawing, which blurs a little more wide open.)
 # The focus plane itself is the engine's autofocus, see camera_controller.gd.
+# The MetaHuman importer gives the layers around her eyes shaders with
+# shadows_disabled: the wet layer over the eyes (the eye shell and the lacrimal
+# fluid in the corners) and the eyelash and eyebrow cards. Her head then never
+# blocks a light behind her, and those layers catch it as glowing specks along
+# her eyelids. This gives them copies of their shaders that take shadows, so
+# her head and lids shade them as they would real eyes and lashes.
+func _shadow_eye_layers():
+	var shaded := {} # importer shader -> its copy that takes shadows
+	for layer_name in ["eyeshell_lod0", "eyeEdge_lod0", "eyelashes_strands", "eyebrows_strands"]:
+		var layer: MeshInstance3D = $Subject.find_child(layer_name, true, false)
+		if layer == null:
+			continue
+		var material := layer.get_active_material(0) as ShaderMaterial
+		if material == null or not material.shader.code.contains(", shadows_disabled"):
+			continue
+		if not shaded.has(material.shader):
+			var copy := Shader.new()
+			copy.code = material.shader.code.replace(", shadows_disabled", "")
+			shaded[material.shader] = copy
+		var shaded_material := material.duplicate() as ShaderMaterial
+		shaded_material.shader = shaded[material.shader]
+		layer.material_override = shaded_material
+
+
 func update_dof():
 	var focus_distance = settings.focus_distance
 	var aperture = settings.aperture
@@ -270,6 +292,8 @@ func _ready():
 	for hair_sim in $Subject.find_children("*", "MetaHumanHairSimulator", true, false):
 		hair_sim.active = false
 
+	_shadow_eye_layers()
+
 	# Blinks, breathing and a slight sway, so she doesn't look frozen (the
 	# motion is a degree or so, small enough for the hair to follow rigidly).
 	idle_animation = preload("res://scripts/ava_idle.gd").new()
@@ -295,9 +319,6 @@ func _ready():
 	cyc_mesh.material_override = grey_mat
 	floor_mesh.material_override = grey_mat
 
-	shutter_speed_group.visible = false
-	shutter_angle_group.visible = true
-	
 	tripod_group.visible = false
 	tripod_content.visible = true
 	sub_dist_content.visible = true
@@ -696,9 +717,11 @@ func update_light_intensities():
 	key_light.light_energy = settings.key_intensity
 	fill_light.light_energy = settings.fill_intensity
 	rim_light.light_energy = settings.rim_intensity
-	key_int_num.text = str(settings.key_intensity)
-	fill_int_num.text = str(settings.fill_intensity)
-	rim_int_num.text = str(settings.rim_intensity)
+	# Shown as lux at 1 m from the light (exposure_controller.gd); the slider
+	# itself still moves light_energy.
+	key_int_num.text = exposure_controller.lux_at_1m_text(settings.key_intensity)
+	fill_int_num.text = exposure_controller.lux_at_1m_text(settings.fill_intensity)
+	rim_int_num.text = exposure_controller.lux_at_1m_text(settings.rim_intensity)
 	update_info_label()
 
 
@@ -1407,10 +1430,9 @@ func _on_rim_pan_slider_value_changed(value: float) -> void:
 	settings.rim_pan = value
 	update_lights()
 
-## TO DO - Shutter angle currently doesn't do anything. It just toggles on and off
+# Shutter Angle (off) or Shutter Speed (on); exposure_controller.gd does the rest.
 func _on_shutter_angle_speed_toggle_toggled(toggled_on: bool) -> void:
-	shutter_speed_group.visible = toggled_on
-	shutter_angle_group.visible = !toggled_on
+	exposure_controller.set_shutter_mode(not toggled_on)
 
 
 func update_background_position():

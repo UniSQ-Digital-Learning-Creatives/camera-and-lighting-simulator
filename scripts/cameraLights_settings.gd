@@ -27,6 +27,9 @@ class_name CinemaSettings
 @export_group("Exposure")
 @export var aperture := 8.0
 @export var shutter_speed := 1.0 / 125.0
+## Set the shutter as an angle (the cinema way) instead of a speed. Either
+## way shutter_speed holds the exposure time; see SHUTTER_ANGLES.
+@export var use_shutter_angle := false
 @export var iso := 100
 @export var white_balance := 5600.0
 ## Scales the sensor noise everywhere, 1 being the physical model (see
@@ -78,6 +81,46 @@ class_name CinemaSettings
 const SHUTTER_DENOMINATORS := [1, 2, 4, 8, 15, 30, 60, 125, 250, 500, 1000, 2000, 4000]
 
 
+# Shutter angles the shutter angle slider steps through. A film camera's
+# shutter is a spinning disc open for this much of each turn, one turn a frame,
+# so the exposure time is (angle / 360) / frame rate: 180° at 24 fps is 1/48 s,
+# the classic "normal" motion blur. Each step doubles the time (one stop), bar
+# 270°.
+const SHUTTER_ANGLES := [11.25, 22.5, 45.0, 90.0, 180.0, 270.0, 360.0]
+const FRAME_RATE := 24.0
+
+
+static func angle_to_seconds(angle: float) -> float:
+	return angle / 360.0 / FRAME_RATE
+
+
+static func shutter_angle_label(index: int) -> String:
+	var a: float = SHUTTER_ANGLES[index]
+	return (str(int(a)) if a == floorf(a) else str(a)) + "°"
+
+
+# The exposure time as text, "1/48" for 1/48 s.
+static func seconds_label(seconds: float) -> String:
+	return "1/" + str(roundi(1.0 / seconds)) if seconds < 1.0 else String.num(seconds, 1) + "\""
+
+
+# Index of the listed angle closest (in stops) to the stored shutter speed.
+func get_shutter_angle_index() -> int:
+	var angle := shutter_speed * FRAME_RATE * 360.0
+	var best := 0
+	for i in SHUTTER_ANGLES.size():
+		if absf(log(SHUTTER_ANGLES[i] / angle)) < absf(log(SHUTTER_ANGLES[best] / angle)):
+			best = i
+	return best
+
+
+# The shutter as the info box shows it: "1/125 s", or "180° (1/48 s)".
+func get_shutter_text() -> String:
+	if use_shutter_angle:
+		return "%s (%s s)" % [shutter_angle_label(get_shutter_angle_index()), seconds_label(shutter_speed)]
+	return shutter_label(get_shutter_index()) + " s"
+
+
 static func shutter_label(index: int) -> String:
 	var d: int = SHUTTER_DENOMINATORS[index]
 	return "1\"" if d == 1 else "1/" + str(d)
@@ -107,7 +150,7 @@ func get_crop_factor() -> float:
 func get_summary() -> String:
 	return (
 		"Camera: %s | %.0fmm\n" % [sensor_name, focal_length]
-		+ "Exposure: f/%.1f | %s s | ISO %d\n" % [aperture, shutter_label(get_shutter_index()), iso]
+		+ "Exposure: f/%.1f | %s | ISO %d\n" % [aperture, get_shutter_text(), iso]
 		+ "WB: %dK\n" % int(white_balance)
 		+ "Focus: %.1fm" % focus_distance
 	)

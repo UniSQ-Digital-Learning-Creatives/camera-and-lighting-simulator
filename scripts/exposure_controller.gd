@@ -18,8 +18,16 @@ var settings:
 @onready var shutter_slider = %ShutterSlider
 @onready var shutter_num = %ShutterNum
 
+@onready var shutter_mode_toggle = %ShutterAngleSpeedToggle # on = speed
+@onready var shutter_speed_group = %ShutterSpeedGroup
+@onready var shutter_angle_group = %"ShutterAngle Group"
+@onready var shutter_angle_title = %"Shutter Angle"
+@onready var shutter_angle_slider = %ShutterAngleSlider
+@onready var shutter_angle_num = %ShutterAngleNum
+
 var scene_ev := 13.0
 var shutter_index := 7
+var shutter_angle_index := 4
 
 var _last_brightness = null
 
@@ -43,6 +51,22 @@ func get_exposure_difference() -> float:
 # (The fixed room fill and ambient light are left out, as a meter in the
 # subject's position would mostly see the studio lights.)
 const DEFAULT_KEY_ILLUMINANCE := 0.6457 # 1.5 / (1.5² + (1.9 - 1.63)²): the default key at the default face height
+
+# The lights' intensity sliders in real units: lux measured 1 m in front of
+# the light, the way LED panels are rated. An incident meter (calibration
+# constant 250, ISO 100) reads EV 13 at 2.5 × 2¹³ = 20,480 lux, and EV 13 is
+# what the default key gives at the face (DEFAULT_KEY_ILLUMINANCE), so one unit
+# of light_energy is 20,480 / 0.6457 ≈ 31,700 lux at 1 m. The default key (1.5)
+# is about 47,600 lux at 1 m, a large LED panel with its reflector on.
+const LUX_AT_1M_PER_ENERGY := 2.5 * 8192.0 / DEFAULT_KEY_ILLUMINANCE
+
+static func lux_at_1m_text(energy: float) -> String:
+	var lux := energy * LUX_AT_1M_PER_ENERGY
+	if lux < 1000.0:
+		return "%d lx" % roundi(lux)
+	if lux < 100000.0:
+		return "%.1fk lx" % (lux / 1000.0)
+	return "%dk lx" % roundi(lux / 1000.0)
 
 func get_incident_ev() -> float:
 	var illuminance := 0.0
@@ -90,6 +114,10 @@ func sync_from_settings():
 	aperture_slider.set_value_no_signal(settings.aperture)
 	ISO_slider.set_value_no_signal(settings.iso)
 	shutter_slider.set_value_no_signal(shutter_index)
+	shutter_angle_index = settings.get_shutter_angle_index()
+	shutter_angle_slider.set_value_no_signal(shutter_angle_index)
+	shutter_mode_toggle.set_pressed_no_signal(not settings.use_shutter_angle)
+	_show_shutter_mode()
 	exaggerate_noise_toggle.set_pressed_no_signal(settings.exaggerate_noise)
 	update_noise()
 	update_exposure_display()
@@ -115,6 +143,8 @@ func update_exposure_display():
 	ISO_num.text = "ISO " + str(int(settings.iso))
 
 	shutter_num.text = CinemaSettings.shutter_label(shutter_index)
+	shutter_angle_num.text = CinemaSettings.shutter_angle_label(shutter_angle_index)
+	shutter_angle_title.text = "Shutter Angle (%s s at %d fps)" % [CinemaSettings.seconds_label(CinemaSettings.angle_to_seconds(CinemaSettings.SHUTTER_ANGLES[shutter_angle_index])), CinemaSettings.FRAME_RATE]
 
 	aperture_num.text = "f/" + str(snapped(settings.aperture, 0.1))
 
@@ -134,3 +164,29 @@ func _on_shutter_slider_value_changed(value: float) -> void:
 	settings.shutter_speed = 1.0 / CinemaSettings.SHUTTER_DENOMINATORS[shutter_index]
 	update_exposure_display()
 	main.update_info_label()
+
+
+func _on_shutter_angle_slider_value_changed(value: float) -> void:
+	shutter_angle_index = int(value)
+	settings.shutter_speed = CinemaSettings.angle_to_seconds(CinemaSettings.SHUTTER_ANGLES[shutter_angle_index])
+	update_exposure_display()
+	main.update_info_label()
+
+
+# The Shutter Angle / Shutter Speed switch. The exposure time moves to the
+# nearest step of the slider being switched to, so what the slider shows is
+# what the camera uses (1/125 s becomes 90°, 1/96 s, at 24 fps).
+func set_shutter_mode(use_angle: bool) -> void:
+	settings.use_shutter_angle = use_angle
+	if use_angle:
+		_on_shutter_angle_slider_value_changed(settings.get_shutter_angle_index())
+		shutter_angle_slider.set_value_no_signal(shutter_angle_index)
+	else:
+		_on_shutter_slider_value_changed(settings.get_shutter_index())
+		shutter_slider.set_value_no_signal(shutter_index)
+	_show_shutter_mode()
+
+
+func _show_shutter_mode() -> void:
+	shutter_speed_group.visible = not settings.use_shutter_angle
+	shutter_angle_group.visible = settings.use_shutter_angle
