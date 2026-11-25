@@ -114,7 +114,13 @@ func sync_from_settings():
 	aperture_slider.set_value_no_signal(settings.aperture)
 	ISO_slider.set_value_no_signal(settings.iso)
 	shutter_slider.set_value_no_signal(shutter_index)
+	# Presets saved before the shutter angle existed load in angle mode (the
+	# default now) with any speed: one that is no angle step at 24 fps, say
+	# 1/250, stays in Shutter Speed mode so it loads exactly as it was saved.
 	shutter_angle_index = settings.get_shutter_angle_index()
+	var angle_seconds := CinemaSettings.angle_to_seconds(CinemaSettings.SHUTTER_ANGLES[shutter_angle_index])
+	if settings.use_shutter_angle and absf(angle_seconds / settings.shutter_speed - 1.0) > 0.01:
+		settings.use_shutter_angle = false
 	shutter_angle_slider.set_value_no_signal(shutter_angle_index)
 	shutter_mode_toggle.set_pressed_no_signal(not settings.use_shutter_angle)
 	_show_shutter_mode()

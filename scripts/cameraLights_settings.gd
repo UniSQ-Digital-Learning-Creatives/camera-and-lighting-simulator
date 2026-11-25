@@ -25,11 +25,14 @@ class_name CinemaSettings
 
 # Exposure
 @export_group("Exposure")
-@export var aperture := 8.0
-@export var shutter_speed := 1.0 / 125.0
+# The default exposure is f/9 with a 90° shutter at 24 fps (1/96 s): within
+# 0.04 of a stop of f/8 at 1/125 s, the exposure the lights were set up for
+# (no shutter angle gives 1/125 s at 24 fps).
+@export var aperture := 9.0
+@export var shutter_speed := 1.0 / 96.0
 ## Set the shutter as an angle (the cinema way) instead of a speed. Either
 ## way shutter_speed holds the exposure time; see SHUTTER_ANGLES.
-@export var use_shutter_angle := false
+@export var use_shutter_angle := true
 @export var iso := 100
 @export var white_balance := 5600.0
 ## Scales the sensor noise everywhere, 1 being the physical model (see
@@ -51,7 +54,7 @@ class_name CinemaSettings
 @export var key_distance := 1.5
 @export var key_height := 1.9
 @export var key_temperature := 5600.0
-@export var key_intensity := 1.5 # with f/8, 1/125, ISO 100: skin correctly exposed
+@export var key_intensity := 1.5 # with f/8 at 1/125 (or f/9 at 1/96), ISO 100: skin correctly exposed
 @export var key_angle := 45.0
 @export var key_tilt := 0
 @export var key_pan := 0
