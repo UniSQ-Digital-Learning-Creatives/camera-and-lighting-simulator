@@ -368,6 +368,7 @@ func _ready():
 	_on_rim_light_header_toggled(rim_light_header.button_pressed)
 
 	apply_settings()
+	_apply_perf_flags()
 
 
 func sync_sliders_to_data():
@@ -1473,3 +1474,54 @@ func _on_dappled_bg_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		cyc_mesh.material_override = dappled_mat
 		floor_mesh.material_override = dappled_mat
+
+
+# Profiling aid for the web build: ?perf=flag,flag,... on the page's URL turns
+# render features off one at a time, so a single export can measure what each
+# costs in the browser. Nothing changes without the parameter.
+#   ssao ssil shadows dirlight sss grain dof aa softshadows contact hair
+#   histogram idle ui scale50 stands standshadows dirshadow dircontact spotcontact
+func _apply_perf_flags():
+	if not OS.has_feature("web"):
+		return
+	var query = JavaScriptBridge.eval("new URLSearchParams(location.search).get('perf') || ''")
+	if typeof(query) != TYPE_STRING or query == "":
+		return
+	var env: Environment = %WorldEnvironment.environment
+	for flag in query.split(",", false):
+		match flag:
+			"ssao": env.ssao_enabled = false
+			"ssil": env.ssil_enabled = false
+			"shadows":
+				for light in [key_light, fill_light, rim_light, %DirectionalLight3D]:
+					light.shadow_enabled = false
+			"dirlight": %DirectionalLight3D.visible = false
+			"sss": RenderingServer.sub_surface_scattering_set_quality(RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_DISABLED)
+			"grain": camera.attributes.grain_enabled = false
+			"dof": RenderingServer.camera_attributes_set_dof_blur(camera.attributes.get_rid(), false, 0.0, 0.0, false, 0.0, 0.0, 0.0)
+			"aa": viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+			"softshadows": RenderingServer.positional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_HARD)
+			"contact":
+				for light in [key_light, fill_light, rim_light, %DirectionalLight3D]:
+					light.shadow_contact_shadows_allow = false
+			"hair":
+				for hair in $Subject.find_children("hair_*", "MeshInstance3D", true, false):
+					hair.visible = false
+			"histogram": camera.monitoring_histogram_enabled = false
+			"idle": idle_animation.set_process(false)
+			"ui": $CanvasLayer.visible = false
+			"scale50": viewport.scaling_3d_scale = 0.5
+			"dirshadow": %DirectionalLight3D.shadow_enabled = false
+			"dircontact": %DirectionalLight3D.shadow_contact_shadows_allow = false
+			"spotcontact":
+				for light in [key_light, fill_light, rim_light]:
+					light.shadow_contact_shadows_allow = false
+			"stands":
+				for rig in [$Keylight_root, $Fill_root, $Rim_root]:
+					for mesh in rig.find_children("*", "MeshInstance3D", true, false):
+						mesh.visible = false
+			"standshadows":
+				for rig in [$Keylight_root, $Fill_root, $Rim_root]:
+					for mesh in rig.find_children("*", "MeshInstance3D", true, false):
+						mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	print("perf flags: ", query)

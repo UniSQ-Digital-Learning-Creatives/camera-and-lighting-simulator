@@ -294,6 +294,7 @@ light_temperature = 5600.0
 light_energy = 0.15
 shadow_enabled = true
 shadow_reverse_cull_face = true
+shadow_contact_shadows_allow = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport" unique_id=469414272]
 unique_name_in_owner = true
