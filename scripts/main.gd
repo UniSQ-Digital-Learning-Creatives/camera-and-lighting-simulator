@@ -215,24 +215,22 @@ func _process(_delta):
 # shadows_disabled: the wet layer over the eyes (the eye shell and the lacrimal
 # fluid in the corners) and the eyelash and eyebrow cards. Her head then never
 # blocks a light behind her, and those layers catch it as glowing specks along
-# her eyelids. This gives them copies of their shaders that take shadows, so
-# her head and lids shade them as they would real eyes and lashes.
+# her eyelids. These materials are copies that take shadows, made by
+# tools/make_eye_shadow_materials.gd (re-run it after re-importing head.dna).
+# They are saved files rather than shaders built here, so the export's shader
+# baker bakes them and the web build doesn't translate them in the browser.
+const SHADOWED_EYE_LAYERS := {
+	"eyeshell_lod0": preload("res://materials/ava/eyeshell_lod0.tres"),
+	"eyeEdge_lod0": preload("res://materials/ava/eyeEdge_lod0.tres"),
+	"eyelashes_strands": preload("res://materials/ava/eyelashes_strands.tres"),
+	"eyebrows_strands": preload("res://materials/ava/eyebrows_strands.tres"),
+}
+
 func _shadow_eye_layers():
-	var shaded := {} # importer shader -> its copy that takes shadows
-	for layer_name in ["eyeshell_lod0", "eyeEdge_lod0", "eyelashes_strands", "eyebrows_strands"]:
+	for layer_name in SHADOWED_EYE_LAYERS:
 		var layer: MeshInstance3D = $Subject.find_child(layer_name, true, false)
-		if layer == null:
-			continue
-		var material := layer.get_active_material(0) as ShaderMaterial
-		if material == null or not material.shader.code.contains(", shadows_disabled"):
-			continue
-		if not shaded.has(material.shader):
-			var copy := Shader.new()
-			copy.code = material.shader.code.replace(", shadows_disabled", "")
-			shaded[material.shader] = copy
-		var shaded_material := material.duplicate() as ShaderMaterial
-		shaded_material.shader = shaded[material.shader]
-		layer.material_override = shaded_material
+		if layer != null:
+			layer.material_override = SHADOWED_EYE_LAYERS[layer_name]
 
 
 func update_dof():

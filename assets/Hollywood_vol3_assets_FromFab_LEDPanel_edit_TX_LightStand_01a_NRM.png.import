@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cavfn5tshbka1"
-path.s3tc="res://.godot/imported/Hollywood_vol3_assets_FromFab_LEDPanel_edit_TX_LightStand_01a_NRM.png-6efa2a5738dc52f6d1fea205b225b2c8.s3tc.ctex"
+path="res://.godot/imported/Hollywood_vol3_assets_FromFab_LEDPanel_edit_TX_LightStand_01a_NRM.png-6efa2a5738dc52f6d1fea205b225b2c8.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "55df86d3e40b1edc1d381656ebb40fce"
@@ -15,12 +14,13 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/Hollywood_vol3_assets_FromFab_LEDPanel_edit_TX_LightStand_01a_NRM.png"
-dest_files=["res://.godot/imported/Hollywood_vol3_assets_FromFab_LEDPanel_edit_TX_LightStand_01a_NRM.png-6efa2a5738dc52f6d1fea205b225b2c8.s3tc.ctex"]
+dest_files=["res://.godot/imported/Hollywood_vol3_assets_FromFab_LEDPanel_edit_TX_LightStand_01a_NRM.png-6efa2a5738dc52f6d1fea205b225b2c8.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +29,8 @@ compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=1
 roughness/src_normal="res://assets/Hollywood_vol3_assets_FromFab_LEDPanel_edit_TX_LightStand_01a_NRM.png"
 process/channel_remap/red=0

@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://doq6uovo0el6c"
-path.s3tc="res://.godot/imported/studioEnvironment_concrete_Dusty_Concrete_Floor_wckscdz_2K_Normal.jpg-01d0bcc546e6dc76b8bfb42f33a93ed2.s3tc.ctex"
+path="res://.godot/imported/studioEnvironment_concrete_Dusty_Concrete_Floor_wckscdz_2K_Normal.jpg-01d0bcc546e6dc76b8bfb42f33a93ed2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "150e059bbd431e3125bddf19339c46c1"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/studioEnvironment_concrete_Dusty_Concrete_Floor_wckscdz_2K_Normal.jpg"
-dest_files=["res://.godot/imported/studioEnvironment_concrete_Dusty_Concrete_Floor_wckscdz_2K_Normal.jpg-01d0bcc546e6dc76b8bfb42f33a93ed2.s3tc.ctex"]
+dest_files=["res://.godot/imported/studioEnvironment_concrete_Dusty_Concrete_Floor_wckscdz_2K_Normal.jpg-01d0bcc546e6dc76b8bfb42f33a93ed2.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

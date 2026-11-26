@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://n2m8qcp45bd2"
-path.s3tc="res://.godot/imported/Dusty_Concrete_Floor_wckscdz_2K_Roughness.jpg-e3148f85e46c55335e930ec0910b96de.s3tc.ctex"
+path="res://.godot/imported/Dusty_Concrete_Floor_wckscdz_2K_Roughness.jpg-e3148f85e46c55335e930ec0910b96de.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/Dusty_Concrete_Floor_wckscdz_2K_Roughness.jpg"
-dest_files=["res://.godot/imported/Dusty_Concrete_Floor_wckscdz_2K_Roughness.jpg-e3148f85e46c55335e930ec0910b96de.s3tc.ctex"]
+dest_files=["res://.godot/imported/Dusty_Concrete_Floor_wckscdz_2K_Roughness.jpg-e3148f85e46c55335e930ec0910b96de.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

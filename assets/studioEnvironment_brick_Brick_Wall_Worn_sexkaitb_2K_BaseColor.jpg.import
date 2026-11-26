@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf11a1npxxvdn"
-path.s3tc="res://.godot/imported/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_BaseColor.jpg-949c1ebd12d72ae703b2c6358fbae82a.s3tc.ctex"
+path="res://.godot/imported/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_BaseColor.jpg-949c1ebd12d72ae703b2c6358fbae82a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "2b2fbdc206d19c3e34452d82b44fbeaf"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_BaseColor.jpg"
-dest_files=["res://.godot/imported/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_BaseColor.jpg-949c1ebd12d72ae703b2c6358fbae82a.s3tc.ctex"]
+dest_files=["res://.godot/imported/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_BaseColor.jpg-949c1ebd12d72ae703b2c6358fbae82a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

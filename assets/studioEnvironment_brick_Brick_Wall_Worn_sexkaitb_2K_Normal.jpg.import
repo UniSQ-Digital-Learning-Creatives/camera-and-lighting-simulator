@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cirjjk11akmq"
-path.s3tc="res://.godot/imported/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_Normal.jpg-e32a34bd201496ba6a29591c9005a560.s3tc.ctex"
+path="res://.godot/imported/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_Normal.jpg-e32a34bd201496ba6a29591c9005a560.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "ac8ece524fe451309cd5a7427864339d"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_Normal.jpg"
-dest_files=["res://.godot/imported/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_Normal.jpg-e32a34bd201496ba6a29591c9005a560.s3tc.ctex"]
+dest_files=["res://.godot/imported/studioEnvironment_brick_Brick_Wall_Worn_sexkaitb_2K_Normal.jpg-e32a34bd201496ba6a29591c9005a560.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dp5vvluflyreb"]
+
+[ext_resource type="Shader" uid="uid://bllmb64kw6yo7" path="res://materials/ava/eye_lashes_shadowed.gdshader" id="1_133ti"]
+
+[resource]
+resource_name = "eyebrows_strands (shadowed)"
+render_priority = 0
+shader = ExtResource("1_133ti")
+shader_parameter/max_width = 5.9971775e-05
+shader_parameter/width_scale = 1.0
+shader_parameter/root_scale = 0.8
+shader_parameter/tip_scale = 1.0
+shader_parameter/min_pixel_width = 2.0
+shader_parameter/root_color = Color(0.029819362, 0.00533596, 0.00133076, 1)
+shader_parameter/tip_color = Color(0.029819362, 0.00533596, 0.00133076, 1)
+shader_parameter/variation_a = Vector3(1.6694107, 1.912833, 1.815534)
+shader_parameter/variation_b = Vector3(0.61698437, 0.5447942, 0.58252424)
+shader_parameter/use_groom_color = 0.0
+shader_parameter/roughness = 0.5
+shader_parameter/opacity = 1.0
+shader_parameter/coverage_exponent = 0.5
+shader_parameter/depth_offset = 0.0005
+shader_parameter/shadow_width_scale = 2.0
+shader_parameter/specular = 0.3
+shader_parameter/root_darkening = 1.0
+shader_parameter/guide_point_count = 0

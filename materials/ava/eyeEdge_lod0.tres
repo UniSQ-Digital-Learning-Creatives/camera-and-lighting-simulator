@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://br56m7er0l8nc"]
+
+[ext_resource type="Shader" uid="uid://3qgu3ug8jhg0" path="res://materials/ava/eye_wet_shadowed.gdshader" id="1_0m8f1"]
+
+[resource]
+resource_name = "eyeEdge_lod0 (shadowed)"
+render_priority = 0
+shader = ExtResource("1_0m8f1")
+shader_parameter/roughness = 0.04

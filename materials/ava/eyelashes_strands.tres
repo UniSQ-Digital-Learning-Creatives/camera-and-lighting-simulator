@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://xjd0wtgyafx6"]
+
+[ext_resource type="Shader" uid="uid://bllmb64kw6yo7" path="res://materials/ava/eye_lashes_shadowed.gdshader" id="1_n2lve"]
+
+[resource]
+resource_name = "eyelashes_strands (shadowed)"
+render_priority = 0
+shader = ExtResource("1_n2lve")
+shader_parameter/max_width = 9.9935496e-05
+shader_parameter/width_scale = 1.0
+shader_parameter/root_scale = 1.0
+shader_parameter/tip_scale = 0.8
+shader_parameter/min_pixel_width = 2.0
+shader_parameter/root_color = Color(6.46e-05, 0, 0, 1)
+shader_parameter/tip_color = Color(6.46e-05, 0, 0, 1)
+shader_parameter/variation_a = Vector3(0.5, 0, 0)
+shader_parameter/variation_b = Vector3(0.5, 0, 0)
+shader_parameter/use_groom_color = 0.0
+shader_parameter/roughness = 0.5
+shader_parameter/opacity = 1.0
+shader_parameter/coverage_exponent = 0.5
+shader_parameter/depth_offset = 0.0005
+shader_parameter/shadow_width_scale = 2.0
+shader_parameter/specular = 0.3
+shader_parameter/root_darkening = 1.0
+shader_parameter/guide_point_count = 0
