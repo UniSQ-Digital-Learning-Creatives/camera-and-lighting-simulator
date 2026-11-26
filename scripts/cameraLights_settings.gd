@@ -3,7 +3,7 @@ class_name CinemaSettings
 
 #Subject and Background
 @export_group("Background")
-@export var background_distance := 0.0
+@export var background_distance := 2.0 # subject well off the backdrop, so her shadow falls out of frame
 @export var background_material := 0
 
 # Camera
@@ -25,15 +25,15 @@ class_name CinemaSettings
 
 # Exposure
 @export_group("Exposure")
-# The default exposure is f/9 with a 90° shutter at 24 fps (1/96 s): within
-# 0.04 of a stop of f/8 at 1/125 s, the exposure the lights were set up for
-# (no shutter angle gives 1/125 s at 24 fps).
-@export var aperture := 9.0
-@export var shutter_speed := 1.0 / 96.0
+# The defaults are a cinema camera's: 24 fps with a 180° shutter (1/48 s), at
+# the ISO 800 most cinema cameras are rated at, and f/4. The lights are set
+# for this (see exposure_controller.gd).
+@export var aperture := 4.0
+@export var shutter_speed := 1.0 / 48.0
 ## Set the shutter as an angle (the cinema way) instead of a speed. Either
 ## way shutter_speed holds the exposure time; see SHUTTER_ANGLES.
 @export var use_shutter_angle := true
-@export var iso := 100
+@export var iso := 800
 @export var white_balance := 5600.0
 ## Scales the sensor noise everywhere, 1 being the physical model (see
 ## exposure_controller.gd); "Exaggerate noise" multiplies on top of it. A
@@ -54,7 +54,7 @@ class_name CinemaSettings
 @export var key_distance := 1.5
 @export var key_height := 1.9
 @export var key_temperature := 5600.0
-@export var key_intensity := 1.5 # with f/8 at 1/125 (or f/9 at 1/96), ISO 100: skin correctly exposed
+@export var key_intensity := 1.5 # with f/4, 180° at 24 fps, ISO 800: skin correctly exposed
 @export var key_angle := 45.0
 @export var key_tilt := 0
 @export var key_pan := 0
@@ -72,10 +72,10 @@ class_name CinemaSettings
 @export_group("Rim Light")
 
 @export var rim_distance := 1.5
-@export var rim_height := 1.9
+@export var rim_height := 2.3 # above the key, so it lights her hair and stays out of the lens
 @export var rim_temperature := 5600.0
 @export var rim_intensity := 2.0
-@export var rim_angle := 180.0
+@export var rim_angle := 225.0 # 45° behind her, on the side opposite the key
 @export var rim_tilt := 0
 @export var rim_pan := 0
 

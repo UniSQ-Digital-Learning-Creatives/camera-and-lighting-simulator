@@ -36,10 +36,8 @@ white_balance_temperature = 5600.0
 grain_enabled = true
 grain_type = 2
 grain_intensity = 4.0
-chromatic_aberration_strength = 10.0
-starburst_strength = 100.0
+starburst_strength = 1.0
 longitudinal_chromatic_aberration_strength = 0.0
-panini_enabled = true
 sensor_format = 6
 sensor_size = Vector2(36, 20.25)
 frustum_focus_distance = 5.0
@@ -61,8 +59,6 @@ ssao_intensity = 1.5
 ssao_detail = 0.8
 ssao_light_affect = 0.15
 ssil_enabled = true
-grading_enabled = true
-grading_vibrance = 0.39
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdluk"]
 albedo_color = Color(0, 0, 0, 1)
@@ -1794,7 +1790,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 1
 tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 mouse_default_cursor_shape = 2
-max_value = 10.0
+max_value = 50.0
 step = 0.1
 value = 1.0
 
@@ -1988,7 +1984,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 mouse_default_cursor_shape = 2
-max_value = 10.0
+max_value = 50.0
 step = 0.1
 value = 1.0
 
@@ -2183,7 +2179,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "How bright the light is, as lux measured 1 m in front of it (the way LED panels are rated). The light reaching the subject falls off with the square of the distance: twice as far, a quarter of the light."
 mouse_default_cursor_shape = 2
-max_value = 10.0
+max_value = 50.0
 step = 0.1
 value = 1.0
 

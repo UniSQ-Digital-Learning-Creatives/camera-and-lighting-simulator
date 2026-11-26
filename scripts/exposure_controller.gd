@@ -25,7 +25,10 @@ var settings:
 @onready var shutter_angle_slider = %ShutterAngleSlider
 @onready var shutter_angle_num = %ShutterAngleNum
 
-var scene_ev := 13.0
+# The exposure (EV at ISO 100) the scene is calibrated to: what the default key
+# light gives at her face, and what the default camera settings make, f/4 at
+# 1/48 s and ISO 800: log2(4² × 48) − log2(800 / 100) = log2(96) ≈ 6.58.
+const SCENE_EV := 6.584963
 var shutter_index := 7
 var shutter_angle_index := 4
 
@@ -41,24 +44,35 @@ func get_final_ev() -> float:
 	return camera_ev - ISO_adjustment
 
 func get_exposure_difference() -> float:
-	return get_final_ev() - scene_ev
+	return get_final_ev() - SCENE_EV
 
-# What an incident light meter held at the subject's face would recommend:
-# it adds up the light reaching the face from each light that's on
-# (intensity / distance², the falloff Godot's lights use) and reads EV 13 for
-# the default rig, the exposure the scene is calibrated to. So dimming or
-# moving a light changes the reading, the way it does in a real studio.
+# What an incident light meter held at the subject's face, its white dome
+# pointed at the camera, would recommend: it adds up the light reaching the
+# face from each light that's on (intensity / distance², the falloff Godot's
+# lights use) and reads SCENE_EV for the default rig, the exposure the scene is
+# calibrated to. So dimming or moving a light changes the reading, the way it
+# does in a real studio.
+# The dome takes in a light by how much of the dome the light sees, (1 + cos θ)
+# / 2 for a light at angle θ from the camera: all of a light beside the camera,
+# half of one beside the subject, and little of a rim light behind her, which
+# lights her edges, not the face the camera sees. So a rim light only nudges
+# the reading (about 1/3 stop for the default one), as with a real meter.
 # (The fixed room fill and ambient light are left out, as a meter in the
 # subject's position would mostly see the studio lights.)
 const DEFAULT_KEY_ILLUMINANCE := 0.6457 # 1.5 / (1.5² + (1.9 - 1.63)²): the default key at the default face height
+# How much of the default key the dome takes in: it is 46° off the camera
+# axis, so (1 + cos 46°) / 2. Dividing by it keeps the default rig reading
+# SCENE_EV.
+const DEFAULT_KEY_DOME_RESPONSE := 0.847
 
 # The lights' intensity sliders in real units: lux measured 1 m in front of
 # the light, the way LED panels are rated. An incident meter (calibration
-# constant 250, ISO 100) reads EV 13 at 2.5 × 2¹³ = 20,480 lux, and EV 13 is
+# constant 250, ISO 100) reads SCENE_EV at 2.5 × 2^SCENE_EV = 240 lux, which is
 # what the default key gives at the face (DEFAULT_KEY_ILLUMINANCE), so one unit
-# of light_energy is 20,480 / 0.6457 ≈ 31,700 lux at 1 m. The default key (1.5)
-# is about 47,600 lux at 1 m, a large LED panel with its reflector on.
-const LUX_AT_1M_PER_ENERGY := 2.5 * 8192.0 / DEFAULT_KEY_ILLUMINANCE
+# of light_energy is 240 / 0.6457 ≈ 372 lux at 1 m. The default key (1.5) is
+# about 560 lux at 1 m and 240 lux on her face, a small LED panel turned well
+# down: the light level of a film set at ISO 800.
+const LUX_AT_1M_PER_ENERGY := 2.5 * 96.0 / DEFAULT_KEY_ILLUMINANCE
 
 static func lux_at_1m_text(energy: float) -> String:
 	var lux := energy * LUX_AT_1M_PER_ENERGY
@@ -69,11 +83,15 @@ static func lux_at_1m_text(energy: float) -> String:
 	return "%dk lx" % roundi(lux / 1000.0)
 
 func get_incident_ev() -> float:
+	var face: Vector3 = main.head_target.global_position
+	var to_camera: Vector3 = (main.camera.global_position - face).normalized()
 	var illuminance := 0.0
 	for light in [main.key_light, main.fill_light, main.rim_light]:
 		if light.visible:
-			illuminance += light.light_energy / maxf(light.global_position.distance_squared_to(main.head_target.global_position), 0.01)
-	return scene_ev + log(maxf(illuminance, 1e-4) / DEFAULT_KEY_ILLUMINANCE) / log(2.0)
+			var to_light: Vector3 = light.global_position - face
+			var dome_response := (1.0 + to_camera.dot(to_light.normalized())) * 0.5
+			illuminance += dome_response * light.light_energy / maxf(to_light.length_squared(), 0.01)
+	return SCENE_EV + log(maxf(illuminance, 1e-4) / (DEFAULT_KEY_ILLUMINANCE * DEFAULT_KEY_DOME_RESPONSE)) / log(2.0)
 
 # The meter reading as shown: how far the camera's exposure is from what the
 # meter recommends, in stops. + is brighter (over), - is darker (under).
