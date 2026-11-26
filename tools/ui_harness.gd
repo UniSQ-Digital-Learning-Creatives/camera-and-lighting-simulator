@@ -5,7 +5,7 @@ extends SceneTree
 # tools/ has a .gdignore, so Godot never imports or exports this. Needs a real
 # display; --headless only gives the dummy renderer.
 #
-#   SCENE=res://scenes/camera_studio.tscn OUT=/some/dir EMBED=1 \
+#   SCENE=res://scenes/main-ak.tscn OUT=/some/dir EMBED=1 \
 #   STEPS="hide=AcknowledgementsPopup,ApertureSlider=1.4,toggle=ZebraToggle,dump" \
 #   <fork editor binary> --path . --rendering-driver vulkan --resolution 1280x720 \
 #       --script "$PWD/tools/ui_harness.gd"

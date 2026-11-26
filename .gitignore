@@ -37,7 +37,7 @@ CLAUDE.md
 # The original MetaHuman export; scenes/Ava/ holds the same files, extracted
 scenes/Ava.zip
 
-# Old snapshots of the main scene (the live one is scenes/camera_studio.tscn)
+# Old snapshots of the main scene (the live one is scenes/main-ak.tscn)
 scenes/main_19October.*
 scenes/main_20October.scn
 scenes/main_NewUI.scn
@@ -46,3 +46,4 @@ scenes/main_scene22October*.scn
 pb-deps.json
 
 old
+unused/
