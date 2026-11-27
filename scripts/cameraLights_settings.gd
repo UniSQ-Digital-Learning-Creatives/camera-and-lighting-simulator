@@ -81,7 +81,15 @@ class_name CinemaSettings
 
 
 # Shutter speeds the shutter slider steps through, as 1/denominator seconds.
-const SHUTTER_DENOMINATORS := [1, 2, 4, 8, 15, 30, 60, 125, 250, 500, 1000, 2000, 4000]
+# The 50 Hz (PAL) series used in Australia, not the 60 Hz NTSC one
+# (15/30/60/125...): every multiple of 50 from 1/50 to 1/1000, wider steps
+# above that, and 50 Hz-friendly slow speeds below 1/50.
+const SHUTTER_DENOMINATORS := [
+	1, 2, 5, 10, 25,
+	50, 100, 150, 200, 250, 300, 350, 400, 450, 500,
+	550, 600, 650, 700, 750, 800, 850, 900, 950, 1000,
+	1500, 2000, 3000, 4000,
+]
 
 
 # Shutter angles the shutter angle slider steps through. A film camera's

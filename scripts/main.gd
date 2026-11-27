@@ -568,8 +568,6 @@ func update_lights():
 	else:
 		keylight_height_pivot.rotation.y = deg_to_rad(settings.key_pan)
 		keylight_lamp_pivot.rotation.x = deg_to_rad(settings.key_tilt)
-		key_light.rotation.y = deg_to_rad(settings.key_pan)
-		key_light.rotation.x = deg_to_rad(settings.key_tilt)
 	
 	# FILL LIGHT CONTROLS - these modify both the light emitter
 	# and the light fixture (meshes)
@@ -623,8 +621,6 @@ func update_lights():
 	else:
 		filllight_height_pivot.rotation.y = deg_to_rad(settings.fill_pan)
 		filllight_lamp_pivot.rotation.x = deg_to_rad(settings.fill_tilt)
-		fill_light.rotation.y = deg_to_rad(settings.fill_pan)
-		fill_light.rotation.x = deg_to_rad(settings.fill_tilt)
 
 #RIM LIGHT CONTROLS - these modify both the light emitter and the
 #light fixture (meshes)
@@ -679,8 +675,6 @@ func update_lights():
 	else:
 		rimlight_height_pivot.rotation.y = deg_to_rad(settings.rim_pan)
 		rimlight_lamp_pivot.rotation.x = deg_to_rad(settings.rim_tilt)
-		rim_light.rotation.y = deg_to_rad(settings.rim_pan)
-		rim_light.rotation.x = deg_to_rad(settings.rim_tilt)
 		
 	# SET VALUES
 	camera_diagram.key_angle = settings.key_angle
@@ -855,15 +849,15 @@ func _on_auto_orient_toggled(toggled_on: bool) -> void:
 	#Disabling this means that the pan values work from a 0
 	#middle point. 
 	if !toggled_on:
-		settings.key_tilt = key_light.rotation_degrees.x
+		settings.key_tilt = roundi(keylight_lamp_pivot.rotation_degrees.x)
 		#settings.key_pan = key_light.rotation_degrees.y
 		settings.key_pan = 0
 		
-		settings.fill_tilt = fill_light.rotation_degrees.x
+		settings.fill_tilt = roundi(filllight_lamp_pivot.rotation_degrees.x)
 		#settings.fill_pan = fill_light.rotation_degrees.y
 		settings.fill_pan = 0
 		
-		settings.rim_tilt = rim_light.rotation_degrees.x
+		settings.rim_tilt = roundi(rimlight_lamp_pivot.rotation_degrees.x)
 		#settings.rim_pan = rim_light.rotation_degrees.y
 		settings.rim_pan = 0
 		

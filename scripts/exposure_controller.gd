@@ -129,6 +129,7 @@ func _on_exaggerate_noise_toggled(toggled_on: bool) -> void:
 # Called by main.apply_settings() at startup and after a preset load/reset.
 func sync_from_settings():
 	shutter_index = settings.get_shutter_index()
+	shutter_slider.max_value = CinemaSettings.SHUTTER_DENOMINATORS.size() - 1
 	aperture_slider.set_value_no_signal(settings.aperture)
 	ISO_slider.set_value_no_signal(settings.iso)
 	shutter_slider.set_value_no_signal(shutter_index)

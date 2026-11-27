@@ -152,7 +152,9 @@ func draw_light(
 	if settings.auto_orient_lights:
 		direction = base_direction
 	else:
-			direction = base_direction.rotated(deg_to_rad(-light_pan))
+		# Manual pan is a world angle, as main.gd turns the fixture: 0 faces
+		# away from the camera (up the diagram), the same rule as camera_yaw.
+		direction = Vector2.UP.rotated(deg_to_rad(-light_pan))
 
 	var cone_length = 40.0 * scale_factor
 	var cone_width = 20.0 * scale_factor
