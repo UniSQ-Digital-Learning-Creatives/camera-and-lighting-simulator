@@ -314,8 +314,6 @@ func _ready():
 	ensure_screenshot_directory()
 
 	background_default_z = background_null.position.z
-	cyc_mesh.material_override = grey_mat
-	floor_mesh.material_override = grey_mat
 
 	tripod_group.visible = false
 	tripod_content.visible = true
@@ -1047,6 +1045,7 @@ func apply_settings():
 	update_camera_position()
 	update_lights()
 	update_background_position()
+	update_background_material()
 	update_light_intensities()
 	update_white_balance()
 	exposure_controller.sync_from_settings()
@@ -1432,16 +1431,22 @@ func update_background_position():
 	background_null.position.z = (
 		background_default_z - settings.background_distance
 	)
-	#background_mesh.material_override = brick_bg_material
-	#match settings.background_material:
-	#	0:
-	#		background_mesh.material_override = grey_bg_material
-	#	1:
-	#		background_mesh.material_override = white_bg_material
-	#	2:
-	#		background_mesh.material_override = brick_bg_material
-	#	3:
-	#		background_mesh.material_override = concrete_bg_material
+
+
+# Puts settings.background_material on the cyc and floor and ticks its button,
+# so presets and resets bring the backdrop back with everything else.
+func update_background_material():
+	var materials := [grey_mat, white_mat, brick_mat, dappled_mat]
+	var buttons := [%GreyBG, %WhiteBG, %BrickBG, %DappledBG]
+	var index := clampi(settings.background_material, 0, materials.size() - 1)
+	cyc_mesh.material_override = materials[index]
+	floor_mesh.material_override = materials[index]
+	buttons[index].set_pressed_no_signal(true)
+
+
+func _set_background_material(index: int):
+	settings.background_material = index
+	update_background_material()
 
 func _on_sub_dist_slider_value_changed(value: float) -> void:
 	settings.background_distance = value
@@ -1451,23 +1456,19 @@ func _on_sub_dist_slider_value_changed(value: float) -> void:
 
 func _on_grey_bg_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		cyc_mesh.material_override = grey_mat
-		floor_mesh.material_override = grey_mat
+		_set_background_material(0)
 
 func _on_white_bg_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		cyc_mesh.material_override = white_mat
-		floor_mesh.material_override = white_mat
+		_set_background_material(1)
 
 func _on_brick_bg_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		cyc_mesh.material_override = brick_mat
-		floor_mesh.material_override = brick_mat
+		_set_background_material(2)
 
 func _on_dappled_bg_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		cyc_mesh.material_override = dappled_mat
-		floor_mesh.material_override = dappled_mat
+		_set_background_material(3)
 
 
 # Profiling aid for the web build: ?perf=flag,flag,... on the page's URL turns

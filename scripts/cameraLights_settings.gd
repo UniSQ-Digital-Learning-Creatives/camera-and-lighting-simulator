@@ -4,7 +4,8 @@ class_name CinemaSettings
 #Subject and Background
 @export_group("Background")
 @export var background_distance := 2.0 # subject well off the backdrop, so her shadow falls out of frame
-@export var background_material := 0
+# Backdrop and floor material: 0 grey, 1 white, 2 brick, 3 dappled.
+@export_enum("Grey", "White", "Brick", "Dappled") var background_material := 1
 
 # Camera
 @export_group("Camera")

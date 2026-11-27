@@ -288,7 +288,7 @@ autofocus_target = NodePath("../../Subject/Marker3D")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=625592752]
 unique_name_in_owner = true
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(-0.8660254, -0.50000006, -2.1855696e-08, 0, -4.371139e-08, 1, -0.50000006, 0.8660254, 3.7855173e-08, 0, 0, 0)
 light_temperature_enabled = true
 light_temperature = 5600.0
 light_energy = 0.15
@@ -302,6 +302,7 @@ environment = SubResource("Environment_40dvd")
 
 [node name="Background_null" type="Node3D" parent="SubViewport" unique_id=298356970]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.055, -3.59)
 
 [node name="Floor" type="MeshInstance3D" parent="SubViewport/Background_null" unique_id=1125472917]
 unique_name_in_owner = true
@@ -957,25 +958,29 @@ text = "Background"
 horizontal_alignment = 1
 
 [node name="GreyBG" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel/TopBottomDiv/Viewers/HBoxContainer/MarginContainer5/VBoxContainer" unique_id=782200327]
+unique_name_in_owner = true
 custom_maximum_size = Vector2(-1, 20)
 layout_mode = 2
-button_pressed = true
 button_group = SubResource("ButtonGroup_boxo0")
 text = "Grey"
 
 [node name="WhiteBG" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel/TopBottomDiv/Viewers/HBoxContainer/MarginContainer5/VBoxContainer" unique_id=1881926489]
+unique_name_in_owner = true
 custom_maximum_size = Vector2(-1, 20)
 layout_mode = 2
+button_pressed = true
 button_group = SubResource("ButtonGroup_boxo0")
 text = "White"
 
 [node name="BrickBG" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel/TopBottomDiv/Viewers/HBoxContainer/MarginContainer5/VBoxContainer" unique_id=1500235444]
+unique_name_in_owner = true
 custom_maximum_size = Vector2(-1, 20)
 layout_mode = 2
 button_group = SubResource("ButtonGroup_boxo0")
 text = "Brick"
 
 [node name="DappledBG" type="CheckBox" parent="CanvasLayer/Control/OverallUI/MainLayout/CenterPanel/TopBottomDiv/Viewers/HBoxContainer/MarginContainer5/VBoxContainer" unique_id=2109504546]
+unique_name_in_owner = true
 custom_maximum_size = Vector2(-1, 20)
 layout_mode = 2
 button_group = SubResource("ButtonGroup_boxo0")
